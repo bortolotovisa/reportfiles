@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ProgramNestDetails</title>
+<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+	<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+		<tr>
+			<td width="110" height="50" align="left" valign="center">
+				<table border="0">
+					<tr>
+						<td>NESTING PROGRAM</td>
+					</tr>
+				</table>
+			</td>
+			<td align="center" valign="middle">[ORDER_NUMBER]</td>
+						<td align="center" valign="middle" width="40">
+			<a href="[HTMLLABELSPROG_NEST_CUSTOM]" style="text-decoration:none;">
+			<img  src="[RESSOURCE_USER_PATH]/labels.jpg" alt="Labels" width="30" height="30" border="0" 
+				onmouseover="this.src='[RESSOURCE_USER_PATH]/labelsOn.jpg';"
+				onmouseout="this.src='[RESSOURCE_USER_PATH]/labels.jpg';"
+				/>
+			</a>
+			</td>
+		</tr>
+	</table>
+<!--div class="menu">
+	<object type="text/html" data="menu.htm" width="100%" height="34px"></object>
+</div-->
+<div class="print">
+	<table class="table_corp_page">
+		<tr>
+			<td align="left" class="corp_page_progs_detail">
+				<table width ="100%" cellpadding="0">
+					<tr><td height="20" ></td></tr>
+					<tr>
+						<td width="100%" align="center">
+							<img src="[IMGPROGRAM_NEST]" width="50%" border="0" />
+						</td>
+					</tr>
+					<tr><td><br></td></tr>
+					<tr>
+						<td align="center">
+							<table id="cadre_tableau" width="90%" height="150" cellspacing="0" border="1">
+								<tr class="cellule_menu">
+									<td colspan="6" height="20" align="center" valign="middle" ><a style="color:#FFFFFF"><b><script>document.write(dict.Program);</script></b></a></td>
+								</tr>
+								<tr height="24px">
+									<td width="100"><b><script>document.write(dict.Sheet);</script> #</b></td>
+									<td width="20%">[PROGID]</td>
+									<td width="100"><b><script>document.write(dict.Material);</script></b></td>
+									<td width="20%">[PROG_NBOARDO.NBOARD_NAME]</td>
+									<td width="100"><b><script>document.write(dict.Quantity);</script></b></td>
+									<td width="20%">[PROG_NSHEETQTY]</td>
+								</tr>
+								<tr height="24px">
+									<td><b><script>document.write(dict.Length);</script></b></td>
+									<td>[PROG_NBOARDO.NBOARD_L]</td>
+									<td><b><script>document.write(dict.Width);</script></b></td>
+									<td>[PROG_NBOARDO.NBOARD_W]</td>
+									<td><b><script>document.write(dict.Thickness);</script></b></td>
+									<td>[PROG_NBOARDO.NBOARD_T]</td>
+								</tr>
+								<tr>
+									<td><b><script>document.write(dict.ProgTime);</script></b></td>
+									<td>[PROGTPS] (s)</td>
+									<td><b>CNC <script>document.write(dict.Program);</script></b></td>
+									<td colspan="3"><a href="[PROGPATH]">[SWCPCNC_FOLDER]\[PROGNAME]</a></td>
+								</tr>
+								<tr>
+									<td colspan="6" valign="top" height="65"><b><script>document.write(dict.Comments);</script> :</b><font color="red">[PROGCOMMENT]</font></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr><td><br></td></tr>
+					<tr>
+						<td align="center">
+							<table id="cadre_tableau" width="90%" height="100%" cellspacing="0" border="1">		
+								<tr class="cellule_menu">
+									<td colspan="4" height="20" align="center" valign="middle" ><a style="color:#FFFFFF"><b><script>document.write(dict.TOOLList);</script></b></a></td>
+								</tr>
+								<tr>
+									<td align="center" valign="middle"><strong><script>document.write(dict.Name);</script></strong></td>
+									<td align="center" valign="middle"><strong><script>document.write(dict.Number);</script></strong></td>
+									<td align="center" valign="middle"><strong><script>document.write(dict.Diameter);</script></strong></td>
+									<td align="center" valign="middle"><strong><script>document.write(dict.Length);</script></strong></td>
+								</tr>
+								<!--BLOCROW LOOPON=TOOL REPEAT=-1 -->
+								<tr>
+									<td align="center" valign="middle">[TOOL_NAME]</td>
+									<script language="JavaScript"> 
+										var toolname = "[TOOL_NAME]";
+										if (toolname.indexOf("BP")!=-1)	{
+												REP='<td></td><td></td><td></td>';
+											}
+											else {
+												REP='<td align="center" valign="middle">[TOOL_NUMBER]</td><td align="center" valign="middle">[TOOL_DIAM]</td><td align="center" valign="middle">[TOOL_LU]</td>';
+											}
+											document.write(REP);
+									</script>
+								</tr>
+									<!--BLOCROW LOOPON=SPINDLE REPEAT=-1 LOOPONCONDITION=(SPINDLE_USED) -->
+										<tr>
+											<td align="center" valign="middle"></td>
+											<td align="center" valign="middle">[SPINDLE_NUMBER]</td>
+											<td align="center" valign="middle">[SPINDLE_DIAM]</td>
+											<td align="center" valign="middle">[SPINDLE_LU]</td>
+										</tr>
+									<!--/BLOCROW-->
+								<!--/BLOCROW-->
+							</table>
+						</td>
+					</tr>
+					<tr><td><br></td></tr>
+					<tr>
+						<td align="center">
+							<table id="cadre_tableau" width="90%" height="100%" cellspacing="0" border="1">
+								<tr class="cellule_menu">
+									<td colspan="8" height="20" align="center" valign="middle" ><a style="color:#FFFFFF"><b><script>document.write(dict.Part);</script> List</b></a></td>
+								</tr>
+								<tr height="24px">
+									<td width="10%" align="center" valign="middle"><b>Nested Position</b></td>									
+									<td width="20%" align="center" valign="middle"><b>SW Part Name</b></td>
+									<td width="20%" align="center" valign="middle"><b>Size</b></td>
+									<td width="50%" align="center" valign="middle"><b>Part Notes</b></td>
+																		
+																		
+								</tr>
+								<!--BLOCROW REPEAT=-1 LOOPON=PROGRAMPART -->
+								<tr height="24px">
+									<td width="10%" align="center" valign="middle">[PROGPART_NESTING_ILABEL]</td>
+									<td width="20%" align="center" valign="middle">[PROGPART_PARTO.NOM]</td>
+									<td width="20%" align="center" valign="middle">[PROGPART_PARTO.PANEL.PAN_LWEB] X [PROGPART_PARTO.PANEL.PAN_WWEB]</td>								
+									<td width="50%" align="center" valign="middle">[PROGPART_PARTO.SWCPDESCRIPTION]</td>									
+																										
+									
+								</tr>
+								<!--/BLOCROW-->
+							</table>
+						</td>
+					</tr>
+
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

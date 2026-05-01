@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Project</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+	<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+		<tr>
+			<td width="110" height="50" align="left" valign="center">
+				<table border="0">
+					<tr>
+						<td><script>document.write(dict.Project);</script></a></td>
+					</tr>
+				</table>
+			</td>
+			<td align="center" valign="middle">[PROJNOM]</td>
+			<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</tr>
+	</table>
+<div class="menu">
+	<iframe src="DOCS/menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<table class="table_corp_page">
+	<tr>	
+		<td>
+			<table align="center">
+				<tr>
+					<td colspan="2" height="400" align="center"><img src="[IMGREPORT]" width="400" height="400" /></td>
+				</tr>
+			</table>
+			<table cellpadding="0" id="cadre_tableau_report" border="0" width="90%" align="center">	
+				<tr>
+					<td width="120"><strong><script>document.write(dict.Path);</script></strong></td>
+					<td>[PATH]</td>
+				</tr>
+				<tr>
+					<td><strong><script>document.write(dict.Quantity);</script></td>
+					<td>
+						<script>
+							if ([PROJECT_QTY]==0){
+								document.write('1');
+							}
+							else {document.write('[PROJECT_QTY]');}
+						</script>
+					</td>
+				</tr>
+				<tr>
+					<td><strong><script>document.write(dict.Customer);</script></strong></td>
+					<td>[PROJECT_CUSTOMER]</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr height="20"><td></td></tr>
+</table>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<title>Document sans titre</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+	<style type="text/css" media="all">
+		@media print {
+			.noprint {
+				display: none;
+			}
+		}
+
+		body {
+			padding: 0mm;
+			margin: 0mm;
+			width: 210mm;
+			height: 297mm;
+			table-layout: fixed;
+		}
+		
+		.page {
+			background-color: #FFFFFF;
+			padding: 0mm;
+			margin: 0mm;
+			width: 210mm;
+			height: 297mm;
+			position: relative;
+			top: 0mm;
+			page-break-inside: always;
+		}
+
+		.labels_table {
+			left: 12.5mm;
+			top: 8.5mm;
+			position: absolute;
+			padding: 0mm;
+			margin: 0mm;
+			table-layout: fixed;
+			border-spacing: 0;
+			border-color:black;
+			border-style: none;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.label_frame {
+			width: 88.9mm;
+			height: 46.6mm;
+			top: 0mm;
+			left: 0mm;
+			table-layout: fixed;
+			padding-right: 0mm;
+			padding-left: 0mm;
+			padding-bottom: 0mm;
+			margin: 0mm;
+			padding-top: 0mm;
+			border-color:black;
+			border-style: dashed;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.labels_separator {
+			width: 8mm;
+			height: 10mm;
+			top: 0mm;
+			left: 0mm;
+			table-layout: fixed;
+			padding: 0mm;
+			margin: 0mm;
+			border: none;
+		}
+
+		.page_separator {
+			height: 17mm;
+		}
+
+		.label_div {
+			width: 100%;
+			height:100%;
+			
+		}
+
+		.label_content {
+			width: 100%;
+			height:100%;
+			font-size: small;
+			border-color:black;
+			border-style: none;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.label_content img {
+			height: auto; 
+			width: auto;
+			max-height: 25mm;
+		}
+
+		.label_content td {
+			height: 2mm; 
+			overflow: hidden;
+			border-color:black;
+			border-style: dashed;
+			border-width:0.1mm;
+			border-collapse: Collapse;
+			text-align: center;
+		}
+	</style>
+	<meta content="MSHTML 6.00.6001.18148" name="GENERATOR">
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+
+	<script language="JavaScript">
+		var id_label = 0;
+		var number_labels_by_row = 2;
+		var number_labels_by_column = 6;
+		var number_labels_by_page = number_labels_by_row*number_labels_by_column;
+	</script>
+</head>
+
+<body>
+	<div class="page">
+		<table class="labels_table" cellpadding="0">
+			<!--BLOCPANEL REPEAT=-1 LOOPON=PANEL LOOPONCONDITION=TRUE -->
+			
+			<script>
+				id_label = id_label + 1;
+				n = parseInt(id_label);
+				if ((n%number_labels_by_row)==1) {
+					document.write('<tr>');
+				}
+				else {
+					document.write('<td class="labels_separator"></td>');
+				}
+			</script>
+
+			<td class="label_frame">
+				<div class="label_div">
+					<table class="label_content">
+						
+					</table>
+				</div>
+			</td>
+
+			<script>
+				if ((n%number_labels_by_row)==0) {
+					document.write('</tr>');
+					document.write('<tr><td class="labels_separator"></td></tr>');
+				}
+				if ((n%number_labels_by_page) == 0) {
+					document.write('<tr><td class="page_separator"></td></tr>');
+				}
+			</script>
+			
+			<!--/BLOCPANEL-->
+		</table>
+	</div>
+</body>
+
+</html>

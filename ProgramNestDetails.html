@@ -1,0 +1,499 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=10"><![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Nesting Sheet - [ORDER_NUMBER]</title>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+
+<style type="text/css">
+
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    background: #f4f4f0;
+    color: #1a1a1a;
+    font-size: 12px;
+  }
+
+  /* ─── PAGE — 1 chapa = 1 página ─── */
+  .page {
+    width: 190mm;
+    min-height: 277mm;
+    margin: 10mm auto;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+  }
+
+  /* ─── HEADER ─── */
+  .nr-header {
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .nr-logo-box {
+    flex: 0 0 auto;
+    width: 68px;
+    height: 34px;
+    border: 1.5px dashed rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .nr-logo-placeholder {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+  .nr-header-mid {
+    flex: 1;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+  }
+  .nr-meta {
+    font-size: 8px;
+    opacity: 0.5;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+  .nr-order {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .nr-badges {
+    margin-top: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nr-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    letter-spacing: 0.05em;
+  }
+  .nr-badge.inv {
+    background: #c27000;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── Right stat boxes ─── */
+  .nr-header-stats {
+    display: flex;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .nr-stat {
+    padding: 4px 12px;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+  }
+  .nr-stat-label {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1px;
+  }
+  .nr-stat-value {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .nr-stat-unit {
+    font-size: 7px;
+    opacity: 0.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* ─── BODY ─── */
+  .nr-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #d0d0c8;
+    border-right: 1px solid #d0d0c8;
+    border-bottom: 1px solid #d0d0c8;
+  }
+
+  /* ─── NESTING IMAGE — full width, large ─── */
+  .nr-img-full {
+    width: 100%;
+    background: #f7f7f4;
+    border-bottom: 1px solid #d0d0c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    min-height: 200px;
+  }
+  .nr-img-full img {
+    max-width: 100%;
+    max-height: 230px;
+    display: block;
+  }
+
+  /* ─── SHEET INFO STRIP ─── */
+  .nr-info-bar {
+    display: flex;
+    border-bottom: 1px solid #d0d0c8;
+    flex-shrink: 0;
+  }
+  .nr-info-cell {
+    flex: 1;
+    padding: 7px 10px;
+    border-right: 1px solid #d0d0c8;
+  }
+  .nr-info-cell:last-child { border-right: none; }
+  .nr-info-label {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888880;
+    margin-bottom: 2px;
+  }
+  .nr-info-value {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+  .nr-info-value.green { color: #3B6D11; }
+  .nr-info-value.red   { color: #993C1D; font-size: 10px; }
+  .nr-info-value.blue  { color: #185FA5; font-size: 9px; word-break: break-all; }
+
+  /* ─── SECTION HEAD ─── */
+  .nr-section-head {
+    background: #f0f0eb;
+    border-bottom: 1px solid #d0d0c8;
+    padding: 4px 12px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #666660;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nr-section-head-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nr-section-head-left::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+  }
+  .nr-section-total {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #1a1a1a;
+    background: #e0e0d8;
+    padding: 1px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── PARTS TABLE ─── */
+  table.nr-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.nr-table th {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666660;
+    font-weight: 500;
+    background: #f7f7f4;
+    padding: 5px 10px;
+    border-bottom: 1px solid #d0d0c8;
+    text-align: left;
+  }
+  table.nr-table td {
+    padding: 5px 10px;
+    border-bottom: 1px solid #eaeae4;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 11px;
+    color: #1a1a1a;
+  }
+  table.nr-table td.lbl {
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-size: 11px;
+  }
+  table.nr-table tr:last-child td { border-bottom: none; }
+  table.nr-table tr:nth-child(even) td { background: #fafaf7; }
+
+  .tag-pos {
+    background: #1a1a1a;
+    color: #ffffff;
+    font-size: 9px;
+    padding: 2px 6px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    letter-spacing: 0.04em;
+    display: inline-block;
+  }
+  .tag-flip {
+    background: #c27000;
+    color: #ffffff;
+    font-size: 8px;
+    padding: 2px 6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .tag-noflip {
+    color: #c0c0b8;
+    font-size: 10px;
+  }
+
+  /* ─── FOOTER ─── */
+  .nr-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 12px;
+    background: #f0f0eb;
+    border-top: 1px solid #d0d0c8;
+    font-size: 9px;
+    color: #888880;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: 100%;
+      min-height: auto;
+      margin: 0;
+      border: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: avoid; }
+    @page { size: A4 portrait; margin: 8mm; }
+  }
+
+</style>
+</head>
+<body>
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<!-- ═══════════════════════════════════
+     1 CHAPA = 1 PÁGINA
+     Bloco repetido pelo SWOOD por chapa
+     ═══════════════════════════════════ -->
+
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="nr-header">
+
+    <div class="nr-logo-box">
+      <!-- Substitua por: <img src="[RESSOURCE_USER_PATH]/logo.png" style="max-width:64px;max-height:30px;" /> -->
+      <span class="nr-logo-placeholder">logo</span>
+    </div>
+
+    <div class="nr-header-mid">
+      <div class="nr-meta">Nesting Program · CNC</div>
+      <div class="nr-order">[ORDER_NUMBER]</div>
+      <div class="nr-badges">
+        <span class="nr-badge">SHEET #[PROGID]</span>
+        <span class="nr-badge">[PROG_NBOARDO.NBOARD_NAME]</span>
+        <!-- ★ INVENTORY SEPARATOR:
+             Quantidade desta chapa para o separador no estoque.
+             [PROG_NSHEETQTY] = quantas vezes esta chapa precisa ser cortada -->
+        <span class="nr-badge inv">&#9632; PULL FROM STOCK: [PROG_NSHEETQTY] sheet(s)</span>
+      </div>
+    </div>
+
+    <div class="nr-header-stats">
+      <div class="nr-stat">
+        <div class="nr-stat-label">Thickness</div>
+        <div class="nr-stat-value">[PROG_NBOARDO.NBOARD_T]</div>
+        <div class="nr-stat-unit">mm</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">CNC Time</div>
+        <div class="nr-stat-value">
+          <script type="text/javascript">
+            var secs = parseFloat("[PROGTPS]") || 0;
+            document.write(Math.ceil(secs / 60));
+          </script>
+        </div>
+        <div class="nr-stat-unit">min</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">Date</div>
+        <div class="nr-stat-value" style="font-size:10px; line-height:1.3;">
+          <script type="text/javascript">
+            var d = new Date();
+            document.write(d.toLocaleDateString('en-CA'));
+          </script>
+        </div>
+        <div class="nr-stat-unit">
+          <script type="text/javascript">
+            var d2 = new Date();
+            document.write(d2.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'}));
+          </script>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /nr-header -->
+
+  <div class="nr-body">
+
+    <!-- ══ NESTING IMAGE ══ -->
+    <div class="nr-img-full">
+      <img src="[IMGPROGRAM_NEST]" alt="Nesting layout sheet #[PROGID]" />
+    </div>
+
+    <!-- ══ SHEET INFO STRIP ══ -->
+    <div class="nr-info-bar">
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Length</div>
+        <div class="nr-info-value">[PROG_NBOARDO.NBOARD_L] mm</div>
+      </div>
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Width</div>
+        <div class="nr-info-value">[PROG_NBOARDO.NBOARD_W] mm</div>
+      </div>
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Sheet Qty</div>
+        <div class="nr-info-value green">[PROG_NSHEETQTY]</div>
+      </div>
+      <div class="nr-info-cell" style="flex:2;">
+        <div class="nr-info-label">CNC File</div>
+        <div class="nr-info-value blue">
+          <a href="[PROGPATH]" style="color:#185FA5;">[PROGNAME]</a>
+        </div>
+      </div>
+      <div class="nr-info-cell" style="flex:2;">
+        <div class="nr-info-label">Comments</div>
+        <div class="nr-info-value red">[PROGCOMMENT]</div>
+      </div>
+    </div><!-- /nr-info-bar -->
+
+    <!-- ══ PARTS TABLE ══ -->
+    <div class="nr-section-head">
+      <span class="nr-section-head-left">Parts on this sheet</span>
+      <span class="nr-section-total" id="part-count-[PROGID]">counting...</span>
+    </div>
+
+    <table class="nr-table" id="parts-table-[PROGID]">
+      <thead>
+        <tr>
+          <th style="width:46px;">Pos.</th>
+          <th>Part Name</th>
+          <th style="width:130px;">L &times; W (mm)</th>
+          <th style="width:42px; text-align:center;">Qty</th>
+          <th style="width:58px; text-align:center;">Flip</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!--BLOCROW REPEAT=-1 LOOPON=PROGRAMPART -->
+        <tr>
+          <td><span class="tag-pos">[PROGPART_NESTING_ILABEL]</span></td>
+          <td class="lbl">[PROGPART_PARTO.NOM]</td>
+          <td>[PROGPART_PARTO.PANEL.PAN_LWEB] &times; [PROGPART_PARTO.PANEL.PAN_WWEB]</td>
+          <td style="text-align:center;">[PROGPART_PARTO.NB]</td>
+          <td style="text-align:center;">
+            <!--
+            ══════════════════════════════════════════
+            FLIP FLAG — ativar quando a custom property
+            estiver criada no SolidWorks.
+
+            Substituir <span class="tag-noflip">—</span>
+            pelo bloco abaixo:
+
+            <script type="text/javascript">
+              var flip = "[PROGPART_PARTO.SWCP.FLIP]";
+              var f = flip.trim().toLowerCase();
+              if (f === "1" || f === "yes" || f === "true" || f === "flip") {
+                document.write('<span class="tag-flip">FLIP</span>');
+              } else {
+                document.write('<span class="tag-noflip">&mdash;</span>');
+              }
+            </script>
+            ══════════════════════════════════════════
+            -->
+            <span class="tag-noflip">&mdash;</span>
+          </td>
+        </tr>
+        <!--/BLOCROW-->
+      </tbody>
+    </table>
+
+  </div><!-- /nr-body -->
+
+  <!-- ══ FOOTER ══ -->
+  <div class="nr-footer">
+    <span>CNC Dept.</span>
+    <span>SWOOD CAM &bull; Nesting Report</span>
+    <span>Sheet #[PROGID] &nbsp;&bull;&nbsp; [PROG_NBOARDO.NBOARD_NAME] [PROG_NBOARDO.NBOARD_T]mm</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════
+     JS: conta linhas da tabela de peças
+     e atualiza o badge total
+     ═══════════════════════════════════ -->
+<script type="text/javascript">
+document.addEventListener("DOMContentLoaded", function () {
+  var tables = document.querySelectorAll("table[id^='parts-table-']");
+  tables.forEach(function (tbl) {
+    var progId = tbl.id.replace("parts-table-", "");
+    var rows = tbl.querySelectorAll("tbody tr");
+    var badge = document.getElementById("part-count-" + progId);
+    if (badge) {
+      var total = 0;
+      rows.forEach(function (row) {
+        var qtyCell = row.cells[3];
+        if (qtyCell) {
+          var q = parseInt(qtyCell.textContent.trim(), 10);
+          if (!isNaN(q)) total += q;
+        }
+      });
+      badge.textContent = total + " pc" + (total !== 1 ? "s" : "") + " on this sheet";
+    }
+  });
+});
+</script>
+
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html >
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Summary</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Materials.js"></script>
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+<td></td>		
+	<tr>
+		<td width="110" height="50" align="left" valign="center">
+			<table border="0">
+				<tr>
+					<td><script>document.write(dict.Summary);</script></td>
+				</tr>
+			</table>
+		</td>
+		<td align="center" valign="middle">[PROJNOM]</td>
+		<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</td>
+	</tr>
+</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+<script>var Currency = "[REPORTCURRENCYSYMBOL]";</script>
+
+<table width="100%" cellpadding="2" cellspacing="0" align="center">
+	<td></td>					
+	<tr class="cellule_menu">
+		<td width="100%" align="left">
+			<div>
+				<table border="0" cellspacing="0.5" width="100%">
+					<tr>
+						<td width="87.5%" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><script>document.write(dict.Materials);</script></a></td>
+						<td width="12.5%" id="costMaterials"></td>
+					</tr>
+				</table>
+			</div>
+		</td>
+    </tr>
+</table>	
+
+
+
+<table width="100%" cellpadding="2" cellspacing="0" align="center">
+<td></td>					
+	<script>
+		<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES)CONTAINS"TO_REPORT_PART") -->
+			<!--BLOCSTOCK REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(REPORT_USE_EXTENDED_PROPERTIES)  ORDERBY=ST_MATO.MAT_NAME -->
+				<!--BLOCEXT REPEAT=-1 CONDITION=(ST_MATO.MAT_TYPE=0)AND(ST_MATO.PANEL) -->
+			AddMaterial('PANEL','[ST_MATO.MAT_NAME]','[ST_MATO.MAT_DESC]',  '[ST_L]','[ST_W]','[ST_T]','[ST_T]','[ST_MATO.MAT_COSTTYPE]','[NB]','[PROJECT_QTY]','[ST_MATO.MAT_UCOST]');
+				<!--/BLOCEXT-->
+			<!--/BLOCSTOCK-->
+
+			<!--BLOCSTOCK REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(NOT(REPORT_USE_EXTENDED_PROPERTIES))AND(ST_MATO.MAT_TYPE=0)  ORDERBY=ST_MATO.MAT_NAME -->
+			AddMaterial('PANEL','[ST_MATO.MAT_NAME]','[ST_MATO.MAT_DESC]',  '[ST_L]','[ST_W]','[ST_T]','[ST_T]','[ST_MATO.MAT_COSTTYPE]','[NB]','[PROJECT_QTY]','[ST_MATO.MAT_UCOST]');
+			<!--/BLOCSTOCK-->
+		<!--/BLOCPANELREPORTED-->	
+			
+		<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES)CONTAINS"TO_REPORT_PART") -->
+			<!--BLOCSTOCK REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=ST_MATO.MAT_TYPE=1  ORDERBY=ST_MATO.MAT_NAME -->
+			AddMaterial('LAMINATES','[ST_MATO.MAT_NAME]','[ST_MATO.MAT_DESC]',  '[ST_L]','[ST_W]','[ST_T]','[ST_T]','[ST_MATO.MAT_COSTTYPE]','[NB]','[PROJECT_QTY]','[ST_MATO.MAT_UCOST]');
+			<!--/BLOCSTOCK-->	
+		<!--/BLOCPANELREPORTED-->
+		
+		<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES)CONTAINS"TO_REPORT_PART") -->
+			<!--BLOCSTOCK REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(REPORT_USE_EXTENDED_PROPERTIES)  ORDERBY=ST_MATO.MAT_NAME -->
+				<!--BLOCEXT REPEAT=-1 CONDITION=(ST_MATO.MAT_TYPE=0)and(ST_MATO.HARDWOOD) -->
+			AddMaterial('HARDWOOD','[ST_MATO.MAT_NAME]','[ST_MATO.MAT_DESC]', '[ST_L]','[ST_W]','[ST_T]','[ST_T]','[ST_MATO.MAT_COSTTYPE]','[NB]','[PROJECT_QTY]','[ST_MATO.MAT_UCOST]');
+				<!--/BLOCEXT-->
+			<!--/BLOCSTOCK-->	
+		<!--/BLOCPANELREPORTED-->
+		
+		<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES)CONTAINS"TO_REPORT_PART") -->
+			<!--BLOCROW REPEAT=-1 LOOPON=EDGEBAND ORDERBY=EB_EBMATO.EBMAT_D -->
+			AddMaterial('EDGEBANDS','[EB_EBMATO.EBMAT_C]','[EB_EBMATO.EBMAT_D]','[EB_L]','[PAN_T]','[EB_T]','[PAN_T]','2','[NB]','[PROJECT_QTY]','[EB_EBMATO.EBMAT_UCOST]');
+			<!--/BLOCROW-->
+		<!--/BLOCPANELREPORTED-->
+		
+		<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES)CONTAINS"TO_REPORT_PART") -->
+			<!--BLOCSTOCK REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(REPORT_USE_EXTENDED_PROPERTIES)  ORDERBY=ST_MATO.MAT_NAME -->
+				<!--BLOCEXT REPEAT=-1 CONDITION=(ST_MATO.MAT_TYPE=0)and(ST_MATO.GLASS) -->
+			AddMaterial('GLASS','[ST_MATO.MAT_NAME]','[ST_MATO.MAT_DESC]', '[ST_L]','[ST_W]','[ST_T]','[ST_T]','[ST_MATO.MAT_COSTTYPE]','[NB]','[PROJECT_QTY]','[ST_MATO.MAT_UCOST]');
+				<!--/BLOCEXT-->
+			<!--/BLOCSTOCK-->	
+		<!--/BLOCPANELREPORTED-->
+
+		WriteMaterialsArray();
+	</script>
+</table>
+
+<br/>
+<br/>
+<br/>
+
+<table width="100%" cellpadding="2" cellspacing="0" align="center">
+	<td></td>
+	<tr class="cellule_menu">
+		<td width="100%" align="left">
+			<div>
+			<table border="0" cellspacing="0.5" width="100%">
+				<tr style="height:25px">
+					<td width="87.5%" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><script>document.write(dict.Hardwares);</script></a></td>
+					<td width="12.5%" id="costHA"></td>
+				</tr>
+			</table>
+			</div>
+		</td>
+	</tr>
+	<tr class="font_page">
+		<td align="left" class="corp_page_debits">
+			<div class="print">
+				<table border="1" cellspacing="0.5" width="100%" id="cadre_tableau_debit">
+					<tr style="vertical-align:middle" id="tableau_debit_title">
+						<td><b><script>document.write(dict.Description);</script></b></td>
+						<td><b><script>document.write(dict.Supplier);</script></b></td>
+						<td><b><script>document.write(dict.Reference);</script></b></td>	
+						<td><b><script>document.write(dict.QTYproject);</script></b></td>
+						<td><b><script>document.write(dict.ProjectCount);</script></b></td>
+						<td><b><script>document.write(dict.QTY);</script></b></td>
+						<td><b><script>document.write(dict.UnitCost);</script></b></td>
+						<td><b><script>document.write(dict.TotalCost);</script></b></td>
+					</tr>
+					<!--BLOCHA REPEAT=-1 LOOPON=TYPEDOBJECT  LOOPONCONDITION=TOTYPE="HA" REPEAT=-1 ORDERBY=DESC -->
+					<tr>
+						<td>[NOM]
+							<script>
+								var pName='[NOM]';
+								if (pName=='&nbsp;'){
+									document.write('[NOM]');
+								}
+								else {
+									document.write('[DESC]');
+								}
+							</script>
+						</td>
+						<td>[TO_Q_F]</td>
+						<td>[TO_Q_R]</td>
+						<td><center>[NB]</center></td>
+						<td><center>
+							<script>
+							var pQty=[PROJECT_QTY];
+							if ((pQty=='&nbsp;')||(pQty==0)){
+								document.write ([NB]);
+							}
+							else {
+								document.write (Math.round([NB]*[PROJECT_QTY]));
+							}
+							</script>
+						</center></td>
+						<td><center>
+							<script>
+							var pQty=[PROJECT_QTY];
+							if ((pQty=='&nbsp;')||(pQty==0)){
+								document.write ([NB]);
+							}
+							else {
+								document.write (Math.round([NB]*[PROJECT_QTY]));
+							}
+							</script>
+						</center></td>
+						<td><center><script>document.write([TO_Q_UC] + ' ' + Currency)</script></center></td>
+						<td><center>
+						<script>
+								var pQty=[PROJECT_QTY];
+								if ((pQty=='&nbsp;')||(pQty==0)){
+									document.write([NB]*[TO_Q_UC] + ' ' + Currency);
+									SumHardwareCost([NB]*[TO_Q_UC]);
+								}
+								else {
+									document.write([NB]*[PROJECT_QTY]*[TO_Q_UC] + ' ' + Currency);
+									SumHardwareCost([NB]*[PROJECT_QTY]*[TO_Q_UC]);
+								}
+						</script>
+						</center></td>
+					</tr>
+					<!--/BLOCHA -->
+				</table>
+			<div>
+		</td>
+	</tr>
+</table>
+
+<br/>
+<br/>
+<br/>
+
+<script>
+<!--BLOCCOSTING REPEAT=1 LOOPON=COSTING -->
+<!--BLOCPROG LOOPON=PROGRAM REPEAT=-1-->
+<!--BLOCPROGART REPEAT=-1 LOOPON=ARTICLES -->
+UpdateMacCost('[PROGMAC]','[CA_UNITCOST]');
+<!--/BLOCPROGART -->									
+<!--/BLOCPROG -->
+<!--/BLOCCOSTING-->
+</script>
+
+<table width="100%" cellpadding="2" cellspacing="0" align="center">
+<td></td>
+	<tr class="cellule_menu">
+		<td width="100%" align="left">
+			<div>
+			<table border="0" cellspacing="0.5" width="100%">
+				<tr style="height:25px">
+					<td width="87.5%" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><script>document.write(dict.Programs);</script></a></td>
+					<td width="12.5%" id="costProg"><center></center></td>
+				</tr>
+			</table>
+			</div>
+		</td>
+	</tr>	
+	<tr class="font_page">
+		<td align="left" class="corp_page_debits">
+			<div class="print">
+				<table border="1" cellspacing="0.5" width="100%" id="cadre_tableau_debit">
+					<tr style="vertical-align:middle" id="tableau_debit_title">
+						<td><b><script>document.write(dict.Description);</script></b></td>
+						<td><b><script>document.write(dict.Machine);</script></b></td>
+						<td><b><script>document.write(dict.ProjectCount);</script></b></td>
+						<td><b><script>document.write(dict.ProgramDuration);</script></b></td>
+						<td><b><script>document.write(dict.HourlyCost);</script></b></td>
+						<td><b><script>document.write(dict.TotalCost);</script></b></td>
+					</tr>
+					<!--BLOCPROG REPEAT=-1 LOOPON=PROGRAM  LOOPONCONDITION=PROGTYPE=0 REPEAT=-1 -->
+					<tr>
+						<td class="td_corp_page" nowrap="nowrap">[PROGNAME]</td>
+						<td class="td_corp_page" nowrap="nowrap">[PROGMAC]</td>
+						<td>
+							<center><script>
+								var pQty=[PROJECT_QTY];
+								if ((pQty=='&nbsp;')||(pQty==0)){
+									document.write([NB]);
+								}
+								else {
+									document.write([NB]*[PROJECT_QTY]);
+								}
+							</script></center>
+						</td>
+						<td class="td_corp_page" nowrap="nowrap">
+							<center><script>document.write(Math.round((parseFloat('[PROGTPS]')/60)*100)/100);</script></center>
+						</td>
+						<td class="td_corp_page" nowrap="nowrap">
+							<center><script>document.write(GetMacCostValuebyName('[PROGMAC]')*60 + ' ' + Currency);</script></center>
+						</td>
+						<td class="td_corp_page" nowrap="nowrap">
+							<center><script>
+								document.write(Math.round(GetMacCostValuebyName('[PROGMAC]')*(parseFloat('[PROGTPS]')/60)*100)/100 + ' ' + Currency);
+								ProgSubTotal(Math.round(GetMacCostValuebyName('[PROGMAC]')*(parseFloat('[PROGTPS]')/60)*100)/100);
+							</script></center>
+						</td>
+					</tr>
+					<!--/BLOCPROG -->
+				</table>
+			<div>
+		</td>
+	</tr>
+</table>	
+
+<br/>
+<br/>
+<br/>
+
+<table width="30%" cellpadding="2" cellspacing="0" align="center">
+	<td></td>
+	<script>
+		DisplaySubCost(dict.Materials);
+		DisplaySubCost(dict.Hardwares);
+		DisplaySubCost(dict.Programs);
+		DisplayTotal(dict.MaterialsCost);
+		DisplayTotal(dict.HardwaresCost);
+		DisplayTotal(dict.ProgramsCost);
+		DisplayTotal(dict.TotalCost);
+	</script>
+</table>
+<br/>
+
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

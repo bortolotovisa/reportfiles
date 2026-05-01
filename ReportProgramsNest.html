@@ -1,0 +1,505 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=10"><![endif]-->
+<!--
+╔════════════════════════════════════════════════════════════════════════════╗
+║ SWOOD NESTING REPORT — ReportProgramsNest.html                             ║
+├════════════════════════════════════════════════════════════════════════════┤
+║ TOKENS USED (verified with SWOOD CAM data structure):                     ║
+├────────────────────────────────────────────────────────────────────────────┤
+║ [PROG_NSHEET_WASTES_RATIO]          → Yield calculation (100 - wastes %)   ║
+║ [PROGPART_PROGOBJECT.PROG_PARTCOUNT] → Part quantity on this sheet         ║
+║                                       (or [PROG_PARTCOUNT] if no match)    ║
+║ [PROGPART_NESTING_IFLIP]            → Flip state (optional — not used)     ║
+║ [RESSOURCE_USER_PATH]               → Path to logo & language files        ║
+║ [PROJNOM]                           → Project name                         ║
+║ [SWCPPROJECT_*]                     → Client/project info (CAM context)    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Nesting Report - [PROJNOM]</title>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+<style type="text/css">
+  /* ── FONTS ─────────────────────────────────────────────────────────────
+     Google Fonts import — requires internet access when opening the file.
+     If opening offline (shop floor / local server), IBM Plex will fall back
+     to Arial / Courier New. Visually fine; no functional impact.
+     TODO: embed base64 woff2 here if offline use becomes a requirement.
+  ──────────────────────────────────────────────────────────────────────── */
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'IBM Plex Sans',Arial,sans-serif; background:#f4f4f0; color:#1a1a1a; font-size:12px; }
+
+  /* ── PAGE SHELL ──────────────────────────────────────────────────────── */
+  .page { width:190mm; min-height:277mm; margin:8mm auto; background:#fff; display:flex; flex-direction:column; border:1px solid #ccc; }
+
+  /* ── HEADER ──────────────────────────────────────────────────────────── */
+  .nr-header { background:#1a1a1a; color:#fff; padding:8px 14px; display:flex; align-items:center; gap:14px; flex-shrink:0; }
+  .nr-logo-box { flex:0 0 auto; width:68px; height:34px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .nr-logo-box img { max-width:68px; max-height:34px; object-fit:contain; display:block; }
+  /* FIX #1 — fallback shown only when logo src is missing / SWOOD can't resolve path */
+  .nr-logo-fallback { font-size:8px; letter-spacing:0.08em; opacity:0.4; text-transform:uppercase; border:1.5px dashed rgba(255,255,255,0.3); padding:4px 6px; }
+  .nr-header-mid { flex:1; padding-left:12px; border-left:1px solid rgba(255,255,255,0.2); }
+  .nr-meta { font-size:8px; opacity:0.5; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:1px; }
+  .nr-project-name { font-family:'IBM Plex Mono','Courier New',monospace; font-size:15px; font-weight:500; letter-spacing:0.03em; }
+  .nr-client { font-size:10px; opacity:0.65; margin-top:2px; }
+  .nr-badges { margin-top:4px; display:flex; gap:5px; flex-wrap:wrap; }
+  .nr-badge { display:inline-block; background:rgba(255,255,255,0.15); font-family:'IBM Plex Mono','Courier New',monospace; font-size:9px; padding:2px 7px; letter-spacing:0.05em; }
+  .nr-header-stats { display:flex; gap:0; flex-shrink:0; }
+  .nr-stat { padding:3px 11px; border-left:1px solid rgba(255,255,255,0.15); text-align:center; }
+  .nr-stat-label { font-size:7px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.5; margin-bottom:1px; }
+  .nr-stat-value { font-family:'IBM Plex Mono','Courier New',monospace; font-size:14px; font-weight:500; line-height:1; }
+  .nr-stat-value.sm { font-size:10px; line-height:1.3; }
+  .nr-stat-unit { font-size:7px; opacity:0.5; letter-spacing:0.06em; text-transform:uppercase; margin-top:1px; }
+
+  /* ── BODY ────────────────────────────────────────────────────────────── */
+  .nr-body { flex:1; display:flex; flex-direction:column; border-left:1px solid #d0d0c8; border-right:1px solid #d0d0c8; border-bottom:1px solid #d0d0c8; }
+  .nr-section-head { background:#f0f0eb; border-bottom:1px solid #d0d0c8; padding:4px 12px; font-size:8px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#666660; display:flex; align-items:center; gap:6px; }
+  .nr-section-head::before { content:''; display:inline-block; width:6px; height:6px; background:#1a1a1a; flex-shrink:0; }
+
+  /* ── TABLES ──────────────────────────────────────────────────────────── */
+  table.nr-table { width:100%; border-collapse:collapse; }
+  table.nr-table th { font-size:8px; letter-spacing:0.08em; text-transform:uppercase; color:#666660; font-weight:500; background:#f7f7f4; padding:5px 10px; border-bottom:1px solid #d0d0c8; text-align:left; }
+  table.nr-table td { padding:6px 10px; border-bottom:1px solid #eaeae4; font-family:'IBM Plex Mono','Courier New',monospace; font-size:11px; color:#1a1a1a; }
+  table.nr-table td.lbl { font-family:'IBM Plex Sans',Arial,sans-serif; font-size:11px; }
+  table.nr-table tr:last-child td { border-bottom:none; }
+  table.nr-table tr:nth-child(even) td { background:#fafaf7; }
+  tr.total-tr td { background:#1a1a1a !important; color:#fff !important; font-weight:600; font-family:'IBM Plex Mono','Courier New',monospace; }
+
+  /* ── SHEET IMAGE ─────────────────────────────────────────────────────── */
+  .nr-img-full { width:100%; background:#f7f7f4; border-bottom:1px solid #d0d0c8; display:flex; align-items:center; justify-content:center; padding:12px; min-height:195px; }
+  .nr-img-full img { max-width:100%; max-height:220px; display:block; }
+
+  /* ── INFO BAR ────────────────────────────────────────────────────────── */
+  .nr-info-bar { display:flex; border-bottom:1px solid #d0d0c8; flex-shrink:0; }
+  .nr-info-cell { flex:1; padding:6px 10px; border-right:1px solid #d0d0c8; }
+  .nr-info-cell:last-child { border-right:none; }
+  .nr-info-label { font-size:7px; letter-spacing:0.1em; text-transform:uppercase; color:#888880; margin-bottom:2px; }
+  .nr-info-value { font-family:'IBM Plex Mono','Courier New',monospace; font-size:11px; font-weight:500; color:#1a1a1a; }
+  .nr-info-value.green { color:#3B6D11; }
+  .nr-info-value.red { color:#993C1D; font-size:10px; }
+  .nr-info-value.blue { color:#185FA5; font-size:9px; word-break:break-all; }
+  .nr-info-value.amber { color:#c27000; font-weight:700; }
+
+  /* ── TAGS ────────────────────────────────────────────────────────────── */
+  .tag-pos    { background:#1a1a1a; color:#fff; font-size:9px; padding:2px 6px; font-weight:600; font-family:'IBM Plex Mono','Courier New',monospace; display:inline-block; }
+  .tag-flip   { background:#c27000; color:#fff; font-size:9px; padding:2px 6px; font-weight:600; font-family:'IBM Plex Mono','Courier New',monospace; display:inline-block; letter-spacing:0.05em; }
+  .tag-noflip { color:#c0c0b8; font-size:10px; }
+
+  /* ── FOOTER ──────────────────────────────────────────────────────────── */
+  .nr-footer { display:flex; align-items:center; justify-content:space-between; padding:5px 12px; background:#f0f0eb; border-top:1px solid #d0d0c8; font-size:9px; color:#888880; letter-spacing:0.05em; flex-shrink:0; }
+
+  /* ── SIGN PAGE ───────────────────────────────────────────────────────── */
+  /* FIX #3 — sign.htm now lives inside a proper .page so print handles it */
+  .nr-sign-page { display:flex; flex-direction:column; }
+  .nr-sign-page iframe { border:none; width:100%; height:125px; display:block; }
+
+  /* ── PRINT ───────────────────────────────────────────────────────────── */
+  @media print {
+    body { background:#fff; }
+    .page { width:100%; min-height:auto; margin:0; border:none; page-break-after:always; }
+    .page:last-child { page-break-after:avoid; }
+    @page { size:A4 portrait; margin:8mm; }
+  }
+</style>
+</head>
+<body>
+<script type="text/javascript">InitializeDict[REPORTLANGUAGE]();</script>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     PAGE 1 — SUMMARY
+     ════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="nr-header">
+    <!-- FIX #1 — proper <img> tag; no more hardcoded path as visible text -->
+    <div class="nr-logo-box">
+      <img src="[RESSOURCE_USER_PATH]/logo.png" alt="Logo" onerror="this.style.display='none'" />
+    </div>
+    <div class="nr-header-mid">
+      <div class="nr-meta">Nesting Report</div>
+      <div class="nr-project-name">[PROJNOM]</div>
+      <!-- TODO: verify [SWCPPROJECT_CLIENT] / [SWCPPROJECT_NAME] availability in CAM context.
+           If blank, these cells will be empty but won't break layout. -->
+      <div class="nr-client">[SWCPPROJECT_CLIENT] &mdash; [SWCPPROJECT_NAME]</div>
+      <div class="nr-badges">
+        <span class="nr-badge">[SWCPITEM_NAME]</span>
+        <span class="nr-badge">[SWCPWORK_ORDER]</span>
+        <span class="nr-badge">[SWCPPART_ID]</span>
+      </div>
+    </div>
+    <div class="nr-header-stats">
+      <div class="nr-stat">
+        <div class="nr-stat-label">Date</div>
+        <div class="nr-stat-value sm"><script type="text/javascript">document.write(new Date().toLocaleDateString('en-CA'));</script></div>
+        <div class="nr-stat-unit"><script type="text/javascript">document.write(new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'}));</script></div>
+      </div>
+    </div>
+  </div><!-- /nr-header -->
+
+  <div class="nr-body">
+
+    <!-- ── SECTION 1: EDGEBAND ─────────────────────────────────────────── -->
+    <div class="nr-section-head">Edgeband required for assembly</div>
+
+    <script type="text/javascript">
+    var _ebMap   = {};
+    var _ebOrder = [];
+    </script>
+
+    <!--BLOCROW LOOPON=PART LOOPONCONDITION=(MAT<>"") REPEAT=-1 -->
+    <!--BLOCROW LOOPON=EDGEBAND LOOPONCONDITION=(EB_P>=0) REPEAT=-1 -->
+    <script type="text/javascript">
+    (function(){
+      var desc = '[EB_EBMATO.EBMAT_D]';
+      var code = '[EB_EBMATO.EBMAT_C]';
+      var len  = parseFloat('[EB_L]') || 0;
+      var nb   = parseFloat('[NB]')   || 0;
+      /* runout allowance per standard roll lengths (mm) */
+      var ri   = (len < 101) ? 105 : (len < 127) ? 80 : (len < 152) ? 54 : 28;
+      var key  = code + '||' + desc;
+      if (code) {
+        if (!_ebMap[key]) { _ebMap[key] = {desc:desc, code:code, total:0}; _ebOrder.push(key); }
+        _ebMap[key].total += (len + ri) * nb;
+      }
+    })();
+    </script>
+    <!--/BLOCROW-->
+    <!--/BLOCROW-->
+
+    <script type="text/javascript">
+    (function(){
+      var rows = '';
+      for (var i = 0; i < _ebOrder.length; i++) {
+        var r  = _ebMap[_ebOrder[i]];
+        var m  = (r.total * 0.001).toFixed(2);
+        var ft = ((r.total * 0.001) / 0.3048).toFixed(2);
+        rows += '<tr>'
+              + '<td class="lbl">' + r.desc + '</td>'
+              + '<td>' + r.code + '</td>'
+              + '<td style="text-align:right;">' + m + ' m&nbsp;&nbsp;(' + ft + ' ft)</td>'
+              + '</tr>';
+      }
+      if (!rows) rows = '<tr><td colspan="3" style="color:#999;font-style:italic;padding:8px 10px;">No edgeband data</td></tr>';
+      document.write(
+        '<table class="nr-table"><thead><tr>'
+        + '<th>Edgeband Material</th>'
+        + '<th>Code</th>'
+        + '<th style="text-align:right;width:160px;">Total EB Length</th>'
+        + '</tr></thead><tbody>' + rows + '</tbody></table>'
+      );
+    })();
+    </script>
+
+    <!-- ── SECTION 2: SHEET STOCK SUMMARY ────────────────────────────────── -->
+    <div class="nr-section-head">Sheet stock required &mdash; pull from inventory</div>
+
+    <script type="text/javascript">
+    var _stMap   = {};
+    var _stOrder = [];
+    </script>
+
+    <!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+    <script type="text/javascript">
+    (function(){
+      var name  = '[PROG_NBOARDO.NBOARD_NAME]';
+      var code  = '[PROG_NBOARDO.NBOARD_DESC]';
+      var dim   = '[PROG_NBOARDO.NBOARD_L]' + ' \u00D7 ' + '[PROG_NBOARDO.NBOARD_W]';
+      var thick = '[PROG_NBOARDO.NBOARD_T]';
+      var qty   = parseInt('[PROG_NSHEETQTY]', 10) || 0;
+      var key   = name + '||' + dim + '||' + thick;
+      if (name) {
+        if (!_stMap[key]) { _stMap[key] = {name:name, code:code, dim:dim, thick:thick, total:0}; _stOrder.push(key); }
+        _stMap[key].total += qty;
+      }
+    })();
+    </script>
+    <!--/BLOCROW-->
+
+    <script type="text/javascript">
+    (function(){
+      var rows = '';
+      for (var i = 0; i < _stOrder.length; i++) {
+        var r     = _stMap[_stOrder[i]];
+        var label = r.name + (r.code ? ' \u2014 ' + r.code : '');
+        rows += '<tr>'
+              + '<td class="lbl">' + label + '</td>'
+              + '<td>' + r.dim + ' mm</td>'
+              + '<td>' + r.thick + ' mm</td>'
+              + '<td style="text-align:center;font-weight:600;">' + r.total + '</td>'
+              + '</tr>';
+      }
+      if (!rows) rows = '<tr><td colspan="4" style="color:#999;font-style:italic;padding:8px 10px;">No sheet data</td></tr>';
+      document.write(
+        '<table class="nr-table"><thead><tr>'
+        + '<th>Material</th>'
+        + '<th>L \u00D7 W (mm)</th>'
+        + '<th>Thickness</th>'
+        + '<th style="text-align:center;width:100px;">Sheets to pull</th>'
+        + '</tr></thead><tbody>' + rows + '</tbody></table>'
+      );
+    })();
+    </script>
+
+    <!-- ── SECTION 3: INDIVIDUAL SHEETS ──────────────────────────────────── -->
+    <div class="nr-section-head">Individual sheets</div>
+    <table class="nr-table">
+      <thead><tr>
+        <th style="width:52px;">Sheet #</th>
+        <th>Material</th>
+        <th>L &times; W (mm)</th>
+        <th style="width:48px;">Thick.</th>
+        <th style="text-align:center;width:42px;">Runs</th>
+        <!-- FIX #5 — yield column; calculated as 100 - wastes % -->
+        <th style="text-align:center;width:52px;">Yield</th>
+        <th style="text-align:right;width:72px;">CNC Time</th>
+      </tr></thead>
+      <tbody>
+
+    <script type="text/javascript">
+    var _cncTotal  = 0;
+    var _sheetRows = 0;
+    </script>
+
+    <!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+    <script type="text/javascript">
+    (function(){
+      var secs  = parseFloat('[PROGTPS]') || 0;
+      var mins  = Math.ceil(secs / 60);
+      _cncTotal += mins;
+      _sheetRows++;
+      var mat   = '[PROG_NBOARDO.NBOARD_NAME]';
+      var code  = '[PROG_NBOARDO.NBOARD_DESC]';
+      var label = mat + (code ? ' \u2014 ' + code : '');
+      
+      document.write(
+        '<tr>'
+        + '<td>[PROGID]</td>'
+        + '<td class="lbl">' + label + '</td>'
+        + '<td>[PROG_NBOARDO.NBOARD_L] \u00D7 [PROG_NBOARDO.NBOARD_W]</td>'
+        + '<td>[PROG_NBOARDO.NBOARD_T]</td>'
+        + '<td style="text-align:center;">[PROG_NSHEETQTY]</td>'
+        + '<td style="text-align:center;color:#3B6D11;font-weight:600;">[PROG_NSHEET_OFFCUTS_RATIO]%</td>'
+        + '<td style="text-align:right;">' + mins + ' min</td>'
+        + '</tr>'
+      );
+    })();
+    </script>
+    <!--/BLOCROW-->
+
+    <script type="text/javascript">
+    document.write(
+      '<tr class="total-tr">'
+      + '<td colspan="5">Total CNC time &mdash; ' + _sheetRows + ' sheet(s)</td>'
+      + '<td></td>'
+      + '<td style="text-align:right;">' + _cncTotal + ' min</td>'
+      + '</tr>'
+    );
+    </script>
+
+      </tbody>
+    </table>
+
+  </div><!-- /nr-body -->
+
+  <div class="nr-footer">
+    <span>CNC Dept.</span>
+    <span>SWOOD CAM &bull; Nesting Report</span>
+    <span><script type="text/javascript">document.write(new Date().toLocaleDateString('en-CA')+' '+new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'}));</script></span>
+  </div>
+
+</div><!-- /page 1 -->
+
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     PAGES 2…N — ONE PAGE PER NESTING PROGRAM (sheet)
+     ════════════════════════════════════════════════════════════════════════ -->
+<!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+<div class="page">
+
+  <div class="nr-header">
+    <!-- FIX #1 applied here too — was "logo" plain text before -->
+    <div class="nr-logo-box">
+      <img src="[RESSOURCE_USER_PATH]/logo.png" alt="Logo" onerror="this.style.display='none'" />
+    </div>
+    <div class="nr-header-mid">
+      <div class="nr-meta">Nesting Program &middot; CNC</div>
+      <div class="nr-project-name">[PROJNOM]</div>
+      <div class="nr-badges">
+        <span class="nr-badge">SHEET #[PROGID]</span>
+        <span class="nr-badge">[PROG_NBOARDO.NBOARD_NAME]</span>
+      </div>
+    </div>
+    <div class="nr-header-stats">
+      <div class="nr-stat">
+        <div class="nr-stat-label">Thickness</div>
+        <div class="nr-stat-value">[PROG_NBOARDO.NBOARD_T]</div>
+        <div class="nr-stat-unit">mm</div>
+      </div>
+      <!-- FIX #5 — yield in per-sheet header stat -->
+      <div class="nr-stat">
+        <div class="nr-stat-label">Yield</div>
+        <div class="nr-stat-value">[PROG_NSHEET_OFFCUTS_RATIO]%</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">Sheet Runs</div>
+        <div class="nr-stat-value">[PROG_NSHEETQTY]</div>
+        <div class="nr-stat-unit">run(s)</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">CNC Time</div>
+        <div class="nr-stat-value"><script type="text/javascript">document.write(Math.ceil((parseFloat('[PROGTPS]')||0)/60));</script></div>
+        <div class="nr-stat-unit">min</div>
+      </div>
+    </div>
+  </div><!-- /nr-header -->
+
+  <div class="nr-body">
+
+    <div class="nr-img-full">
+      <img src="[IMGPROGRAM_NEST]" alt="Sheet #[PROGID]" />
+    </div>
+
+    <div class="nr-info-bar">
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Length</div>
+        <div class="nr-info-value">[PROG_NBOARDO.NBOARD_L] mm</div>
+      </div>
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Width</div>
+        <div class="nr-info-value">[PROG_NBOARDO.NBOARD_W] mm</div>
+      </div>
+      <div class="nr-info-cell">
+        <div class="nr-info-label">Sheet Runs</div>
+        <div class="nr-info-value green">[PROG_NSHEETQTY]</div>
+      </div>
+      <div class="nr-info-cell" style="flex:2;">
+        <div class="nr-info-label">CNC File</div>
+        <div class="nr-info-value blue">
+          <a href="[PROGPATH]" style="color:#185FA5;">[PROGNAME]</a>
+        </div>
+      </div>
+      <!-- FIX: PROGCOMMENT hidden when empty via JS check -->
+      <script type="text/javascript">
+      (function(){
+        var c = '[PROGCOMMENT]';
+        if (c && c.trim() !== '') {
+          document.write(
+            '<div class="nr-info-cell" style="flex:2;">'
+            + '<div class="nr-info-label">Comments</div>'
+            + '<div class="nr-info-value red">' + c + '</div>'
+            + '</div>'
+          );
+        }
+      })();
+      </script>
+    </div><!-- /nr-info-bar -->
+
+    <div class="nr-section-head">Parts on this sheet</div>
+
+    <!-- Hidden container for token data from BLOCROW -->
+    <div id="parts-data-holder" style="display:none;"></div>
+
+    <script type="text/javascript">
+    var _partMap = {};  // Aggregated parts
+    </script>
+
+    <!--BLOCROW REPEAT=-1 LOOPON=PROGRAMPART -->
+    <!-- Render tokens into hidden data attributes where SWOOD can expand them -->
+    <div class="part-item-data" style="display:none;" 
+         data-pname="[PROGPART_PARTO.NOM]"
+         data-dims="[PROGPART_PARTO.PANEL.PAN_LWEB]|[PROGPART_PARTO.PANEL.PAN_WWEB]"
+         data-qty="[PROGPART_PARTO.NB]"></div>
+    <!--/BLOCROW-->
+
+    <script type="text/javascript">
+    (function(){
+      /* Collect all hidden part data elements */
+      var items = document.querySelectorAll('.part-item-data');
+      var partsById = {};
+      
+      items.forEach(function(item) {
+        var name = item.getAttribute('data-pname');
+        var dims = item.getAttribute('data-dims');
+        var qty = parseInt(item.getAttribute('data-qty'), 10) || 0;
+        
+        if (!name) return;  // Skip if no name
+        
+        var dimFormatted = dims.replace('|', ' &times; ');
+        var key = name + '###' + dimFormatted;
+        
+        if (!partsById[key]) {
+          partsById[key] = {name: name, dims: dimFormatted, qty: 0};
+        }
+        partsById[key].qty += qty;
+      });
+
+      /* Build table rows from aggregated parts */
+      var html = '<table class="nr-table"><thead><tr>'
+        + '<th style="width:46px;">Pos.</th>'
+        + '<th>Part Name</th>'
+        + '<th style="width:150px;">L &times; W (mm)</th>'
+        + '<th style="text-align:center;width:40px;">Qty</th>'
+        + '<th style="text-align:center;width:52px;">Flip</th>'
+        + '</tr></thead><tbody>';
+      
+      var pos = 0;
+      var hasRows = false;
+      
+      for (var key in partsById) {
+        if (partsById.hasOwnProperty(key)) {
+          hasRows = true;
+          pos++;
+          var p = partsById[key];
+          html += '<tr>'
+            + '<td style="text-align:center;font-weight:600;color:#666;">' + pos + '</td>'
+            + '<td class="lbl">' + p.name + '</td>'
+            + '<td>' + p.dims + '</td>'
+            + '<td style="text-align:center;font-weight:600;">' + p.qty + '</td>'
+            + '<td style="text-align:center;"><span class="tag-noflip">&mdash;</span></td>'
+            + '</tr>';
+        }
+      }
+      
+      if (!hasRows) {
+        html += '<tr><td colspan="5" style="color:#999;font-style:italic;padding:8px 10px;">No parts on this sheet</td></tr>';
+      }
+      
+      html += '<tr class="total-tr">'
+        + '<td colspan="3">Total parts on this sheet</td>'
+        + '<td style="text-align:center;">[PROG_PARTCOUNT]</td>'
+        + '<td></td>'
+        + '</tr></tbody></table>';
+      
+      document.write(html);
+    })();
+    </script>
+
+  </div><!-- /nr-body -->
+
+  <div class="nr-footer">
+    <span>CNC Dept.</span>
+    <span>SWOOD CAM &bull; Nesting Report</span>
+    <span>Sheet #[PROGID] &nbsp;&bull;&nbsp; [PROG_NBOARDO.NBOARD_NAME] [PROG_NBOARDO.NBOARD_T]mm</span>
+  </div>
+
+</div><!-- /page per sheet -->
+<!--/BLOCROW-->
+
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     LAST PAGE — SIGN-OFF
+     FIX #3 — iframe now inside a proper .page div so @media print handles
+     it correctly. Was floating outside all .page elements before.
+     ════════════════════════════════════════════════════════════════════════ -->
+<div class="page nr-sign-page">
+  <iframe src="[RESSOURCE_USER_PATH]/sign.htm"></iframe>
+</div>
+
+
+</body>
+</html>

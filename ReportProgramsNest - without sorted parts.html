@@ -1,0 +1,539 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Programs</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+	<script>InitializeDict[REPORTLANGUAGE]();</script>
+	<script> document.addEventListener("DOMContentLoaded", function() { // Get current folder path dynamically var currentPath = window.location.pathname; var baseFolder = currentPath.substring(0, currentPath.lastIndexOf('/')); // Construct dynamic image path var imagePath = baseFolder; // Apply dynamic path to elements document.getElementById("dynamicLink").setAttribute("href", baseFolder); document.getElementById("dynamicImage").setAttribute("src", baseFolder); }); </script>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" border="0" align="center" class="title_page" style="color: #999999; font-size: 16px;">
+		<tr>
+        		<td width="350" height="25" align="left" valign="center">
+			
+			[SWCPPROJECT_CLIENT]<br>[SWCPPROJECT_NAME]<br><b style="color:#e69138;">item name: [SWCPITEM_NAME] <br>work order: [SWCPWORK_ORDER] <br>part id: [SWCPPART_ID]  </b>
+			
+			</td>
+	        	<td align="left" valign="middle">Nesting Report: <br>[PROJNOM]</td>
+		</tr>
+	</table>
+	
+<p style="color: red; font-size: 12px;">
+  * do not use microsoft edge to open report
+</p>
+
+	<div class="print5" style="display: none;">
+	<!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+		<table id="cadre_tableau" width="50%" height="100%" cellspacing="0" border="1">
+			<tr class="cellule_menu">
+				<td colspan="8" height="20" align="center" valign="middle" ><a style="color:#FFFFFF"><b><script>document.write(dict.Part);</script> List</b></a></td>
+			</tr>
+			<tr height="24px">
+				<td width="10%" align="center" valign="middle"><b>Nested Position</b></td>
+				<td width="20%" align="center" valign="middle"><b>SW Part Name</b></td>
+			</tr>
+			<!--BLOCROW REPEAT=-1 LOOPON=PROGRAMPART -->
+			<tr height="24px">
+				<td width="10%" align="center" valign="middle">[PROGPART_NESTING_ILABEL]</td>
+				<td width="20%" align="center" valign="middle">[PROGPART_PARTO.NOM]</td>
+			</tr>
+			<!--/BLOCROW-->
+		</table>
+	<!--/BLOCROW-->
+	</div>
+
+	<div class="print">
+             <div id="nested-heading" style="display:none;">
+             <p><b><h2>Individual Nested Board Breakdown (per nested quantity)</h2></b></p>
+             </div>
+	<!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+		<table cellpadding="0" width="100%" id="cadre_tableau">
+		        <tr>
+				<td class="img-prg">
+				<a href="[WEB_PROGRAM_NEST_DETAILS]">
+				<img align="center" valign="center" src="[IMGPROGRAM_NEST]" class="img-prg">
+				</a>
+				</td>
+				<td>
+					<table style='border-collapse: Collapse' width="100%" height="100%">
+						<tr height="24px">
+							<td width="100"><b><script>document.write(dict.SheetID);</script></b></td>
+							<td width="20%">[PROGID]</td>
+							<td><b><script>document.write(dict.Length);</script></b></td>
+							<td><b><script>document.write(dict.Width);</script></b></td>
+							<td><b><script>document.write(dict.Thickness);</script></b></td>
+							<td width="100"><b><script>document.write(dict.Quantity);</script></b></td>
+						</tr>
+						<tr height="24px">
+							<td width="100"><b><script>document.write(dict.Material);</script></b></td>              
+							<td width="40%"><b>[PROG_NBOARDO.NBOARD_NAME]</b> --> Material Code: [PROG_NBOARDO.NBOARD_DESC]</td>
+							<td>[PROG_NBOARDO.NBOARD_L]</td>
+							<td>[PROG_NBOARDO.NBOARD_W]</td>
+							<td>[PROG_NBOARDO.NBOARD_T]</td>
+							<td width="20%">[PROG_NSHEETQTY]</td>
+						</tr>
+						<tr height="24px">
+							<td><b><script>document.write(dict.Program);</script></b></td>
+							<td colspan="3"><b style="color:#2a7508;">[PROGNAME]</b></td>
+							<td><b><script>document.write(dict.ProgTime);</script></b></td>
+							<td>[PROGTPS] (s)</td>
+						</tr>
+						<tr height="48px">
+							<td colspan="6" valign="top"><b><script>document.write(dict.Comments);</script>: </b><font color="red" size="4px">[PROGCOMMENT]</font></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<table height="2px"><tr><td></td></tr></table>
+	<!--/BLOCROW-->
+	</div>
+
+<script>
+    // Wait until DOM is loaded
+    document.addEventListener("DOMContentLoaded", function () {
+        const table = document.getElementById("cadre_tableau");
+        if (table) {
+            document.getElementById("nested-heading").style.display = "block";
+        }
+    });
+</script>
+
+	<div class="print3">
+	<b><h2>Assembly Parts Breakdown (per nested quantity)</H2></b>
+	<table width="100%" cellpadding="2" cellspacing="0" align="center">
+		<!--BLOCROW LOOPON=PART REPEAT=-1 -->
+			<tr>
+				<td align="left">
+				<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+					<tr>
+						<td width="100%">
+							<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+								<tr class="cellule_menu">
+									<td colspan="6" height="20" align="left" valign="left">
+									<a style="text-decoration:none; color:#FFFFFF">
+									SW Part ID: <b style="color:#55eb10;">[NOM]</b>
+									</a>
+									<br>
+									<!--BLOCPPART REPEAT=1 LOOPON=STOCK -->
+									<script>
+									try {
+									var pPROG = "[NOM]";
+									var parts = document.querySelectorAll(".print5 td:nth-child(2)");
+									var found = false;
+									parts.forEach(function(part) {
+										if (part.textContent.trim() === pPROG) {
+										found = true;
+										}
+									});
+										if (found) {
+										document.write("");
+										} else {
+										document.write("this part requires a cutplan");
+										}
+										} catch (error) {
+										document.write("this part MAY require a cutplan"); // Fallback on error
+										}
+									</script>
+									<!--/BLOCPPART-->
+									</td>
+								</tr>
+								<tr>
+									<td width="10%" rowspan="1000" align="center">
+									<a id="dynamicLink" href="Labels/IMAGES/[NOM]_NEST.jpg">
+									<img id="dynamicImage" src="Labels/IMAGES/[NOM]_NEST.jpg" style="padding: 5px" height="75" border="0"/>
+									</a>
+									</td>
+
+
+
+									<td width="49%">Part <script>document.write(dict.Material);</script></td>
+									<td width="11.25%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+									<td width="11.25%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+									<td width="11.25%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>
+									<td width="7.25%"><b><center>Qty. Required</center></b></td>
+								</tr>
+								<!--BLOCROW LOOPON=STOCK REPEAT=1 -->
+								<tr>
+									<td><left><b>[MAT]</b></left></td>
+									<td><center><b>[ST_L]</b></center></td>
+									<td><center><b>[ST_W]</b></center></td>
+									<td><center><b>[ST_T]</b></center></td>
+									<td><center><b>[NB]</b></center></td>
+									
+								</tr>
+								<!--/BLOCROW-->
+								<tr>
+									<td>CNC Program:
+									<!--BLOCPPART REPEAT=1 LOOPON=PROGRAM -->
+									<script>
+									function decodeHtml(html) {
+										let txt = document.createElement("textarea");
+									        txt.innerHTML = html;
+									        return txt.value;
+									}
+									var pPROG = decodeHtml("[PROGID]"); // Decode HTML entities before assigning
+									try {
+										if (pPROG == "1") { // Use `==` for comparison (or `===` for strict comparison)
+										document.write("<b>yes</b>");
+									        } else {
+									            document.write("no");
+								        	}
+									} catch (error) {
+								        document.write("no"); // If any unexpected error occurs, print "no"
+									}
+									</script>
+									<!--/BLOCPPART-->
+									<br>
+									<!--BLOCPPART REPEAT=1 LOOPON=STOCK -->
+									<script>
+									try {
+									var pPROG = "[NOM]";
+									var parts = document.querySelectorAll(".print5 td:nth-child(2)");
+									var found = false;
+									parts.forEach(function(part) {
+										if (part.textContent.trim() === pPROG) {
+										found = true;
+										}
+									});
+										if (found) {
+										document.write("part is nested: <b>yes ---</b>");
+										} else {
+										document.write("part is nested: no");
+										}
+									} catch (error) {
+									document.write("part is nested: no"); // Fallback on error
+									}
+									</script>
+									<!--/BLOCPPART-->
+									</td>
+								
+								</tr>
+
+
+									<tr>
+
+
+								 	<td colspan="1">Part Notes: [SWCPDESCRIPTION]</td>
+								</tr>					
+
+
+
+								<!--BLOCROW LOOPON=EDGEBAND REPEAT=1 -->
+								<tr>
+									<td colspan="1"><i>Edgeband</i>:
+									<script>
+									function decodeHtml(html) {
+										let txt = document.createElement("textarea");
+										txt.innerHTML = html;
+										return txt.value.replace(/\u00A0/g, "").trim(); // Clean whitespace
+										}
+									var pEDGE = decodeHtml("[EB_EBMATO.EBMAT_C]");
+									var showOrderBlock = false;
+									try {
+										if (pEDGE !== "" && pEDGE !== "&nbsp;") {
+										document.write("<b>yes ---</b>");
+										showOrderBlock = true;
+											} else {
+											document.write("no");
+											}
+										} catch (e) {
+       											document.write("no");
+											}
+									</script>
+									</td>
+								</tr>
+								<!--/BLOCROW-->
+
+								<!-- Initialize total before next loop -->
+								<script>
+								var totalEBLength = 0;
+								</script>
+								<!-- Order of Operations -->
+<script>
+if (typeof showOrderBlock !== "undefined" && showOrderBlock) {
+  document.write(`
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 59%; border-color: #888; margin-left: 0px;">
+      <thead>
+        <tr>
+          <th style="width: 5%; text-align: center;">Order</th>
+          <th style="width: 5%; text-align: center;">Side</th>
+          <th style="width: 50%; text-align: center;">Material Description</th>
+          <th style="width: 20%; text-align: center;">Material Code</th>
+          <th style="width: 20%; text-align: center;">EB Length (mm)</th>
+        </tr>
+      </thead>
+      <tbody>
+  `);
+}
+</script>
+
+
+<!--BLOCROW LOOPON=EDGEBAND LOOPONCONDITION=(EB_P>=0) REPEAT=-1 -->
+<tr>
+  <td style="text-align: center;">[EB_P]</td>
+  <td style="text-align: center;">[EB_STOCKPOSITION]</td>
+  <td style="text-align: center;">[EB_EBMATO.EBMAT_D]</td>
+  <td style="text-align: center;">[EB_EBMATO.EBMAT_C]</td>
+  <td style="text-align: center;">
+    <script>
+      if (typeof showOrderBlock !== "undefined" && showOrderBlock) {
+        var LEN = [EB_L];
+        var LEN_num = parseFloat(LEN);
+
+ var LEN_num = parseFloat([EB_L]);
+var baseLength = LEN_num;
+var resultLength;
+var TresultLength
+
+var TPQTY = parseFloat([NB]);  //number of parts required for project
+
+if (baseLength < 101) {
+  resultLength = LEN_num + 11 + 94;
+} else if (baseLength >= 101 && baseLength < 127) {
+  resultLength = LEN_num + 11 + 69;
+} else if (baseLength >= 127 && baseLength < 152) {
+  resultLength = LEN_num + 11 + 43 ;  
+} else { // baseLength >= 152 {
+  resultLength = LEN_num + 11 + 17;
+}
+
+
+TresultLength = resultLength * TPQTY
+
+        totalEBLength += TresultLength;
+        document.write(TresultLength.toFixed(2));
+      }
+    </script>
+  </td>
+</tr>
+<!--/BLOCROW-->
+
+<script>
+if (typeof showOrderBlock !== "undefined" && showOrderBlock) {
+  document.write(`</tbody></table>`);
+}
+</script>
+
+<script>
+// This shows the toal edge band required per part
+//  if (typeof showOrderBlock !== "undefined" && showOrderBlock) {
+//    document.write(`
+//      <p style="margin: 6px 0px 2px 6px; text-align: left; color: #e69138;">
+//        <strong>
+//  Total EB Length required for this part: ${(totalEBLength * 0.001).toFixed(2)} m 
+//  (${((totalEBLength * 0.001) / 0.3048).toFixed(2)} ft)
+//</strong>
+//      </p>
+//    `);
+//  }
+</script>
+							</table>
+						</td>
+					</tr>
+				</table>
+				</td>
+			</tr>
+
+		<!--/BLOCROW-->
+	</table>
+	<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+	</div>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const materialMap = new Map();
+
+    // Scan original tables
+    document.querySelectorAll("table td").forEach(function (cell) {
+        if (cell.innerText.trim().toLowerCase() === "material") {
+            const materialCell = cell.nextElementSibling;
+            let quantityCell = cell;
+            for (let i = 0; i < 5; i++) {
+                if (quantityCell) quantityCell = quantityCell.nextElementSibling;
+            }
+
+            if (materialCell && quantityCell) {
+                const material = materialCell.innerText.trim();
+                const quantity = parseFloat(quantityCell.innerText.trim()) || 0;
+
+                if (materialMap.has(material)) {
+                    materialMap.set(material, materialMap.get(material) + quantity);
+                } else {
+                    materialMap.set(material, quantity);
+                }
+            }
+        }
+    });
+
+    // Create wrapper with heading
+    const summaryWrapper = document.createElement("div");
+    summaryWrapper.style.margin = "0px";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Material Sheet (Boards) Required";
+    summaryWrapper.appendChild(heading);
+
+    // Create summary table
+    const summaryTable = document.createElement("table");
+    summaryTable.style.width = "75%";
+    summaryTable.style.borderCollapse = "collapse";
+    summaryTable.innerHTML = `
+        <thead>
+            <tr style="background-color:#ddd;">
+                <th style="border:1px solid #ccc; padding:8px; text-align:left; font-size:15px; font-weight:200; color:#888888;">Material/Sheet (Board)</th>
+                <th style="border:1px solid #ccc; padding:8px; font-size:15px; font-weight:200; color:#888888;">Total Quantity</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+    const summaryBody = summaryTable.querySelector("tbody");
+
+    materialMap.forEach(function (total, material) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td style="border:1px solid #ccc; padding:8px; font-weight:bold; color:#333333; font-size:14px; width:80%;">${material}</td>
+
+            <td style="border:1px solid #ccc; padding:8px; font-weight:bold; color:#333333; font-size:14px; text-align:center; width:20%;">${total}</td>
+        `;
+        summaryBody.appendChild(row);
+    });
+
+    summaryWrapper.appendChild(summaryTable);
+    summaryWrapper.id = "material-summary";
+
+    // Insert the whole block before the print div
+    const printDiv = document.querySelector("div.print");
+    if (printDiv) {
+        printDiv.parentNode.insertBefore(summaryWrapper, printDiv);
+    }
+});
+</script>
+
+
+
+
+<script>
+(function () {
+  const materialMap = new Map();
+
+  const tables = document.getElementsByTagName("table");
+
+  for (let t = 0; t < tables.length; t++) {
+    const table = tables.item(t);
+    const rows = table.rows;
+
+    for (let i = 0; i < rows.length; i++) {
+      const currentRow = rows.item(i);
+      const cells = currentRow.cells;
+
+      for (let j = 0; j < cells.length; j++) {
+        const cell = cells.item(j);
+
+        if (cell.innerText.trim().toLowerCase() === "material description") {
+          // Start processing from the next row
+          for (let k = i + 1; k < rows.length; k++) {
+            const dataRow = rows.item(k);
+            const dataCells = dataRow.cells;
+
+            // Skip empty or malformed rows
+            if (dataCells.length < j + 3) continue;
+
+            const materialCell = dataCells.item(j);
+            const materialCodeCell = dataCells.item(j + 1);
+            const ebLengthCell = dataCells.item(j + 2);
+
+            const material = materialCell ? materialCell.innerText.trim() : "";
+            const materialCode = materialCodeCell ? materialCodeCell.innerText.trim() : "";
+            const quantity = ebLengthCell ? parseFloat(ebLengthCell.innerText.trim()) : 0;
+
+            // Optional: stop if we hit another header row
+            if (material.toLowerCase() === "material description") break;
+
+            if (material) {
+              const key = material + "||" + materialCode;
+              const existing = materialMap.has(key) ? materialMap.get(key) : 0;
+              materialMap.set(key, existing + quantity);
+            }
+          }
+
+          // Skip ahead to avoid reprocessing the same section
+          break;
+        }
+      }
+    }
+  }
+
+  // Build styled summary table
+  if (materialMap.size > 0) {
+   const summaryWrapper = document.createElement("div");
+summaryWrapper.style.marginTop = "30px";
+summaryWrapper.style.width = "100%";
+summaryWrapper.style.display = "block"; // Ensures vertical stacking
+
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Edgeband Material Required For Assembly";
+    summaryWrapper.appendChild(heading);
+
+
+
+    const summaryTable = document.createElement("table");
+    summaryTable.style.width = "75%";
+    summaryTable.style.borderCollapse = "collapse";
+    summaryTable.innerHTML = `
+      <thead>
+        <tr style="background-color:#ddd;">
+          <th style="border:1px solid #ccc; padding:8px; text-align:left; font-size:15px; font-weight:200; color:#888888;">Edgeband Material Required</th>
+          <th style="border:1px solid #ccc; padding:8px; text-align:left; font-size:15px; font-weight:200; color:#888888;">Material Code</th>
+          <th style="border:1px solid #ccc; padding:8px; font-size:15px; font-weight:200; color:#888888;">Total EB Length</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+
+    const summaryBody = summaryTable.querySelector("tbody");
+
+    materialMap.forEach(function (total, key) {
+      const parts = key.split("||");
+      const material = parts.length > 0 ? parts.slice(0, 1).join("") : "";
+      const materialCode = parts.length > 1 ? parts.slice(1, 2).join("") : "";
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td style="border:1px solid #ccc; padding:8px; font-weight:bold; color:#333333; font-size:14px;">${material}</td>
+        <td style="border:1px solid #ccc; padding:8px; font-weight:bold; color:#333333; font-size:14px;">${materialCode}</td>
+        <td style="border:1px solid #ccc; padding:8px; font-weight:bold; color:#333333; font-size:14px; text-align:center;">
+          ${(total * 0.001).toFixed(2)} m (${((total * 0.001) / 0.3048).toFixed(2)} ft)
+        </td>
+      `;
+      summaryBody.appendChild(row);
+    });
+
+    summaryWrapper.appendChild(heading);     // Heading first
+summaryWrapper.appendChild(summaryTable); // Then the table
+
+
+    const printDiv = document.querySelector("div.print");
+    if (printDiv) {
+      printDiv.parentNode.insertBefore(summaryWrapper, printDiv);
+    }
+  }
+})();
+</script>
+
+
+
+
+</body>
+</html>

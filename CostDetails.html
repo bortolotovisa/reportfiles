@@ -1,0 +1,355 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Costing</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+
+	<script language="JavaScript"> 
+		function StockImg(StockType) {
+			if (StockType=='PANEL')
+			{
+				StockType='<img src="[RESSOURCE_USER_PATH]/Panel.png" alt="Panel" width="16" height="16" border="0" />';
+			}
+			else 
+			{
+				StockType='<img src="[RESSOURCE_USER_PATH]/Laminate.png" alt="Laminate" width="16" height="16" border="0" />';
+			}
+			document.write(StockType);
+	   }
+	   var LocalCost=0;
+	  </script>
+</head>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+	<tr>
+		<td width="100" height="50" align="left" valign="center">
+			<table border="0">
+				<tr>
+					<td><script>document.write(dict.COSTING);</script></td>
+				</tr>
+			</table>
+		</td>
+		<td align="center" valign="middle">[PROJNOM]</td>
+		<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</td>
+	</tr>
+</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<table width="100%" cellpadding="2" cellspacing="0" align="center">
+	<tr class="font_page">
+		<td align="left" class="corp_page_hardwares">
+			<table cellspacing="0" width="100%" id="cadre_tableau_debit">
+				<tr>
+					<td>
+						<table cellspacing="0" width="100%" id="tableau_cost">
+							<tr class="cellule_menu">
+								<td colspan="8" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.Cost);</script></STRONG></a></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr><td colspan="10" height="20"></td></tr>
+				<!--BLOCCOSTING REPEAT=1 LOOPON=COSTING -->
+					<!--BLOCQ REPEAT=-1 LOOPON=HA -->
+						<!--BLOCQART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+							<script>
+							var pQty=[PROJECT_QTY];
+							if ((pQty=='&nbsp;')||(pQty==0)){
+								LocalCost=LocalCost+([NB]*[TO_Q_UC]);
+							}
+							else {
+								LocalCost=LocalCost+([NB]*[TO_Q_UC]*[PROJECT_QTY]);
+							}
+							</script>
+						<!--/BLOCQART -->
+					<!--/BLOCQ -->
+					<tr>
+						<td>
+							<table cellspacing="0" width="100%" id="tableau_cost">
+								<!--BLOCQ REPEAT=-1 LOOPON=HA -->							
+									<tr class="cellule_menu">
+										<td colspan="5" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.Hardwares);</script></STRONG></a></td>
+										<td nowrap="nowrap" align="center"  valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG>
+										<script>
+											if (LocalCost!=0) { 
+												document.write(LocalCost);
+												LocalCost=0;
+											}
+										</script> [CURRENCY_SYMBOL]
+										</STRONG></a></td>
+									</tr>
+									<tr>
+										<td><b><script>document.write(dict.Source);</script></b></td>
+										<td><b><script>document.write(dict.Supplier);</script></b></td>
+										<td><b><script>document.write(dict.Reference);</script></b></td>
+										<td><b><script>document.write(dict.Quantity);</script></b></td>
+										<td><b><script>document.write(dict.UnitCost);</script></b></td>
+										<td><b><script>document.write(dict.Cost);</script></b></td>
+									</tr>
+									<!--BLOCQART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+										<tr>
+										<td>[NOM]
+											<script>
+												var pName='[NOM]';
+												if (pName=='&nbsp;'){
+													document.write('[NOM]');
+												}
+												else {
+													document.write('[DESC]');
+												}
+											</script>
+										</td>
+										<td>[TO_Q_F]</td>
+										<td>[TO_Q_R]</td>
+										<td>[CA_COUNT]</td>
+										<td>[TO_Q_UC] [CURRENCY_SYMBOL]</td>
+										<td>
+											<script>document.write([CA_COUNT]*[TO_Q_UC]);</script> [CURRENCY_SYMBOL]
+										</td>
+									</tr>
+									<!--/BLOCQART -->
+								<!--/BLOCQ -->
+							</table>
+						</td>
+					</tr>
+				<!--BLOCROW REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') -->
+					<!--BLOCSTOCKART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+						<script>
+							var pCostFactor='[ST_MATO.CUSTOM_COSTFACTOR]';
+							if (pCostFactor=='&nbsp;'){
+								pCostFactor=1;
+							}
+							if (pCostFactor=='0'){
+								pCostFactor=1;
+							}
+							LocalCost=LocalCost+(Math.round(pCostFactor*[CA_UNITCOST]*[CA_QTY]*1000)/1000);
+						</script>
+					<!--/BLOCSTOCKART -->
+				<!--/BLOCROW -->
+					<tr><td colspan="10" height="20"></td></tr>
+					<tr>
+						<td>
+							<table cellspacing="0" width="100%" id="tableau_cost">
+								<!--BLOCROW REPEAT=-1 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') -->
+									<tr class="cellule_menu">
+										<td colspan="5" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.STOCKS);</script></STRONG></a></td>
+										<td  nowrap="nowrap" align="center"  valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG>
+											<script>
+												document.write(Math.round(LocalCost*1000)/1000);
+												LocalCost=0;
+											</script>
+											[CURRENCY_SYMBOL]
+											</STRONG></a>
+										</td>
+									</tr>
+									<tr>
+										<td><b><script>document.write(dict.Source);</script></b></td>
+										<td><b><script>document.write(dict.Material);</script></b></td>
+										<td><b><script>document.write(dict.Dimensions);</script></b></td>
+										<td><b><script>document.write(dict.Quantity);</script></b></td>
+										<td><b><script>document.write(dict.UnitCost);</script></b></td>
+										<td><b><script>document.write(dict.Cost);</script></b></td>
+									</tr>
+									<!--BLOCSTOCKART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+										<tr>
+											<td>
+												<script>
+													var pName='[DESC]';
+													if (pName=='&nbsp;'){
+														document.write('[NOM]');
+													}
+													else {
+														document.write('[DESC]');
+													}
+												</script>
+											</td>
+											<td>
+												[ST_MATO.MAT_NAME]
+											</td>
+											<td>[PAN_L] x [PAN_W] x [PAN_T] mm</td>
+											<td>[CA_COUNT]x[CA_QTY] [CA_QTYUNIT]</td>
+											<td>[CA_UNITCOST] [CURRENCY_SYMBOL]</td>
+											<td>
+												<script>
+													document.write (Math.round([CA_UNITCOST]*[CA_QTY]*1000)/1000)
+												</script>
+												[CURRENCY_SYMBOL]
+											</td>
+										</tr>
+									<!--/BLOCSTOCKART -->
+								<!--/BLOCROW -->
+							</table>
+						</td>
+					</tr>
+					<!--BLOCROW LOOPON=STOCK LOOPONCONDITION=ST_MATO.MAT_TYPE=1 REPEAT=-1 -->
+						<!--BLOCSTOCKART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+							<script>
+								LocalCost=LocalCost+(Math.round([CA_UNITCOST]*[CA_QTY]*1000)/1000);
+							</script>
+						<!--/BLOCSTOCKART -->
+					<!--/BLOCROW -->
+					<tr><td colspan="10" height="20"></td></tr>
+					<tr>
+						<td>
+							<table cellspacing="0" width="100%" id="tableau_cost">
+								<!--BLOCROW LOOPON=STOCK LOOPONCONDITION=ST_MATO.MAT_TYPE=1 REPEAT=-1 -->
+									<tr class="cellule_menu">
+										<td colspan="5" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.Laminate);</script></STRONG></a></td>
+										<td  nowrap="nowrap" align="center"  valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG>
+											<script>
+												document.write(Math.round(LocalCost*1000)/1000);
+												LocalCost=0;
+											</script>
+											[CURRENCY_SYMBOL]
+										</STRONG></a></td>
+									</tr>
+									<tr>
+										<td><b><script>document.write(dict.Source);</script></b></td>
+										<td><b><script>document.write(dict.Material);</script></b></td>
+										<td><b><script>document.write(dict.Dimensions);</script></b></td>
+										<td><b><script>document.write(dict.Quantity);</script></b></td>
+										<td><b><script>document.write(dict.UnitCost);</script></b></td>
+										<td><b><script>document.write(dict.Cost);</script></b></td>
+									</tr>
+									<!--BLOCSTOCKART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+										<tr>
+											<td>
+											<script>
+												var pName='[DESC]';
+												if (pName=='&nbsp;'){
+													document.write('[NOM]');
+												}
+												else {
+													document.write('[DESC]');
+												}
+											</script>
+											</td>
+											<td>
+												[ST_MATO.MAT_NAME]
+											</td>
+											<td>[ST_L] x [ST_W] x [ST_T] mm</td>
+											<td>[CA_COUNT]x[CA_QTY] [CA_QTYUNIT]</td>
+											<td>[CA_UNITCOST] [CURRENCY_SYMBOL]</td>
+											<td>
+												<script>
+													document.write (Math.round([CA_UNITCOST]*[CA_QTY]*1000)/1000)
+												</script>
+												[CURRENCY_SYMBOL]
+											</td>
+										</tr>
+									<!--/BLOCSTOCKART -->
+								<!--/BLOCROW -->
+							</table>
+						</td>
+					</tr>
+					<!--BLOCEB REPEAT=-1 LOOPON=EDGEBAND -->
+						<!--BLOCEBART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+							<script>
+								LocalCost=LocalCost+(Math.round([CA_UNITCOST]*[CA_QTY]*1000)/1000);
+							</script>
+						<!--/BLOCEBART -->
+					<!--/BLOCEB -->
+					<!--BLOCEB REPEAT=-1 LOOPON=EDGEBAND -->
+						<tr><td colspan="10" height="20"></td></tr>
+						<tr>
+							<td>
+								<table cellspacing="0" width="100%" id="tableau_cost">
+									<tr class="cellule_menu">
+										<td colspan="5" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.Edgebands);</script></STRONG></a></td>
+										<td  nowrap="nowrap" align="center"  valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG>
+											<script>
+												document.write(Math.round(LocalCost*1000)/1000);
+												LocalCost=0;
+											</script>
+											[CURRENCY_SYMBOL]
+											</STRONG></a>
+										</td>
+									</tr>
+									<tr>
+										<td><b><script>document.write(dict.Source);</script></b></td>
+										<td><b><script>document.write(dict.Edgeband);</script></b></td>
+										<td><b><script>document.write(dict.Quantity);</script></b></td>
+										<td><b><script>document.write(dict.Thickness);</script></b></td>
+										<td><b><script>document.write(dict.UnitCost);</script></b></td>
+										<td><b><script>document.write(dict.Cost);</script></b></td>
+									</tr>
+									<!--BLOCEBART REPEAT=-1 LOOPON=ARTICLES ORDERBY=NAME -->
+										<tr>
+											<td>
+												<script>
+													var pName='[DESC]';
+													if (pName=='&nbsp;'){
+														document.write('[NOM]');
+													}
+													else {
+														document.write('[DESC]');
+													}
+												</script>
+											</td>
+											<td>[EB_EBMATO.EBMAT_C]</td>
+											<td>[CA_COUNT]x[CA_QTY] [CA_QTYUNIT]</td>
+											<td>[EB_T]</td>
+											<td>[CA_UNITCOST] [CURRENCY_SYMBOL]</td>
+											<td>
+												<script>
+													document.write(Math.round([CA_UNITCOST]*[CA_QTY]*1000)/1000);
+												</script>
+												[CURRENCY_SYMBOL]
+											</td>
+										</tr>
+									<!--/BLOCEBART -->
+								</table>
+							</td>
+						</tr>
+					<!--/BLOCEB -->
+					
+					<!--BLOCPROG LOOPON=PROGRAM LOOPONCONDITION=PROGTYPE=0 REPEAT=-1-->
+					<tr><td colspan="5" height="20"></td></tr>
+					<tr>
+							<td>
+								<table cellspacing="0" width="100%" id="tableau_cost">
+									<tr class="cellule_menu">
+										<td colspan="4" height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG><script>document.write(dict.Programs);</script></STRONG></a></td>
+										<td  nowrap="nowrap" align="center"  valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><STRONG>[CS_COST] [CURRENCY_SYMBOL]</STRONG></a></td>
+									</tr>
+									<tr>
+										<td class="td_corp_page" nowrap="nowrap"><b><script>document.write(dict.Source);</script></b></td>
+										<td class="td_corp_page" nowrap="nowrap"><b><script>document.write(dict.Description);</script></b></td>
+										<td class="td_corp_page" nowrap="nowrap"><b><script>document.write(dict.Quantity);</script></b></td>
+										<td class="td_corp_page" nowrap="nowrap"><b><script>document.write(dict.HourlyCost);</script></b></td>
+										<td class="td_corp_page" nowrap="nowrap"><b><script>document.write(dict.Cost);</script></b></td>
+									</tr>
+									<!--BLOCPROGART REPEAT=-1 LOOPON=ARTICLES -->
+									<tr>
+										<td class="td_corp_page" nowrap="nowrap">[NOM]</td>
+										<td class="td_corp_page" nowrap="nowrap">[CA_NAME]</td>
+										<td class="td_corp_page" nowrap="nowrap">[CA_COUNT]x[CA_QTY] [CA_QTYUNIT]</td>
+										<td class="td_corp_page" nowrap="nowrap">[CA_UNITCOST] [CURRENCY_SYMBOL]</td>
+										<td class="td_corp_page" nowrap="nowrap">[CA_COST] [CURRENCY_SYMBOL]</td>
+									</tr>
+									<!--/BLOCPROGART -->
+								</table>
+							</td>
+					</tr>
+					<!--/BLOCPROG -->
+				
+				<!--/BLOCCOSTING-->
+			</table>
+		</td>
+	</tr>
+</table>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

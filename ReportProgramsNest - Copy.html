@@ -1,0 +1,348 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=10"><![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Nesting Report - [PROJNOM]</title>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'IBM Plex Sans',Arial,sans-serif; background:#f4f4f0; color:#1a1a1a; font-size:12px; }
+  .page { width:190mm; min-height:277mm; margin:8mm auto; background:#fff; display:flex; flex-direction:column; border:1px solid #ccc; }
+  .nr-header { background:#1a1a1a; color:#fff; padding:8px 14px; display:flex; align-items:center; gap:14px; flex-shrink:0; }
+  .nr-logo-box { flex:0 0 auto; width:68px; height:34px; border:1.5px dashed rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .nr-logo-placeholder { font-size:8px; letter-spacing:0.08em; opacity:0.4; text-transform:uppercase; }
+  .nr-header-mid { flex:1; padding-left:12px; border-left:1px solid rgba(255,255,255,0.2); }
+  .nr-meta { font-size:8px; opacity:0.5; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:1px; }
+  .nr-project-name { font-family:'IBM Plex Mono','Courier New',monospace; font-size:15px; font-weight:500; letter-spacing:0.03em; }
+  .nr-client { font-size:10px; opacity:0.65; margin-top:2px; }
+  .nr-badges { margin-top:4px; display:flex; gap:5px; flex-wrap:wrap; }
+  .nr-badge { display:inline-block; background:rgba(255,255,255,0.15); font-family:'IBM Plex Mono','Courier New',monospace; font-size:9px; padding:2px 7px; letter-spacing:0.05em; }
+  .nr-header-stats { display:flex; gap:0; flex-shrink:0; }
+  .nr-stat { padding:3px 11px; border-left:1px solid rgba(255,255,255,0.15); text-align:center; }
+  .nr-stat-label { font-size:7px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.5; margin-bottom:1px; }
+  .nr-stat-value { font-family:'IBM Plex Mono','Courier New',monospace; font-size:14px; font-weight:500; line-height:1; }
+  .nr-stat-value.sm { font-size:10px; line-height:1.3; }
+  .nr-stat-unit { font-size:7px; opacity:0.5; letter-spacing:0.06em; text-transform:uppercase; margin-top:1px; }
+  .nr-body { flex:1; display:flex; flex-direction:column; border-left:1px solid #d0d0c8; border-right:1px solid #d0d0c8; border-bottom:1px solid #d0d0c8; }
+  .nr-section-head { background:#f0f0eb; border-bottom:1px solid #d0d0c8; padding:4px 12px; font-size:8px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#666660; display:flex; align-items:center; gap:6px; }
+  .nr-section-head::before { content:''; display:inline-block; width:6px; height:6px; background:#1a1a1a; flex-shrink:0; }
+  table.nr-table { width:100%; border-collapse:collapse; }
+  table.nr-table th { font-size:8px; letter-spacing:0.08em; text-transform:uppercase; color:#666660; font-weight:500; background:#f7f7f4; padding:5px 10px; border-bottom:1px solid #d0d0c8; text-align:left; }
+  table.nr-table td { padding:6px 10px; border-bottom:1px solid #eaeae4; font-family:'IBM Plex Mono','Courier New',monospace; font-size:11px; color:#1a1a1a; }
+  table.nr-table td.lbl { font-family:'IBM Plex Sans',Arial,sans-serif; font-size:11px; }
+  table.nr-table td.inv { font-weight:700; font-size:16px; color:#c27000; text-align:center; }
+  table.nr-table tr:last-child td { border-bottom:none; }
+  table.nr-table tr:nth-child(even) td { background:#fafaf7; }
+  tr.total-tr td { background:#1a1a1a !important; color:#fff !important; font-weight:600; font-family:'IBM Plex Mono','Courier New',monospace; }
+  .nr-img-full { width:100%; background:#f7f7f4; border-bottom:1px solid #d0d0c8; display:flex; align-items:center; justify-content:center; padding:12px; min-height:195px; }
+  .nr-img-full img { max-width:100%; max-height:220px; display:block; }
+  .nr-info-bar { display:flex; border-bottom:1px solid #d0d0c8; flex-shrink:0; }
+  .nr-info-cell { flex:1; padding:6px 10px; border-right:1px solid #d0d0c8; }
+  .nr-info-cell:last-child { border-right:none; }
+  .nr-info-label { font-size:7px; letter-spacing:0.1em; text-transform:uppercase; color:#888880; margin-bottom:2px; }
+  .nr-info-value { font-family:'IBM Plex Mono','Courier New',monospace; font-size:11px; font-weight:500; color:#1a1a1a; }
+  .nr-info-value.green { color:#3B6D11; }
+  .nr-info-value.red { color:#993C1D; font-size:10px; }
+  .nr-info-value.blue { color:#185FA5; font-size:9px; word-break:break-all; }
+  .tag-pos { background:#1a1a1a; color:#fff; font-size:9px; padding:2px 6px; font-weight:600; font-family:'IBM Plex Mono','Courier New',monospace; display:inline-block; }
+  .tag-noflip { color:#c0c0b8; font-size:10px; }
+  .nr-footer { display:flex; align-items:center; justify-content:space-between; padding:5px 12px; background:#f0f0eb; border-top:1px solid #d0d0c8; font-size:9px; color:#888880; letter-spacing:0.05em; flex-shrink:0; }
+  @media print {
+    body { background:#fff; }
+    .page { width:100%; min-height:auto; margin:0; border:none; page-break-after:always; }
+    .page:last-child { page-break-after:avoid; }
+    @page { size:A4 portrait; margin:8mm; }
+  }
+</style>
+</head>
+<body>
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<!-- ═══════════════════════════════════
+     COVER PAGE — 100% static SWOOD
+     JS will enhance grouping if it runs
+     ═══════════════════════════════════ -->
+<div class="page">
+  <div class="nr-header">
+    <div class="nr-logo-box">
+      <!-- <img src="[RESSOURCE_USER_PATH]/logo.png" style="max-width:64px;max-height:30px;" /> -->
+      <span class="nr-logo-placeholder">logo</span>
+    </div>
+    <div class="nr-header-mid">
+      <div class="nr-meta">Nesting Report</div>
+      <div class="nr-project-name">[PROJNOM]</div>
+      <div class="nr-client">[SWCPPROJECT_CLIENT] &mdash; [SWCPPROJECT_NAME]</div>
+      <div class="nr-badges">
+        <span class="nr-badge">[SWCPITEM_NAME]</span>
+        <span class="nr-badge">[SWCPWORK_ORDER]</span>
+        <span class="nr-badge">[SWCPPART_ID]</span>
+      </div>
+    </div>
+    <div class="nr-header-stats">
+      <div class="nr-stat">
+        <div class="nr-stat-label">Date</div>
+        <div class="nr-stat-value sm"><script>document.write(new Date().toLocaleDateString('en-CA'));</script></div>
+        <div class="nr-stat-unit"><script>document.write(new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'}));</script></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nr-body">
+
+    <!-- EDGEBAND static — JS will group these rows -->
+    <div class="nr-section-head">Edgeband required for assembly</div>
+    <table class="nr-table" id="tbl-eb">
+      <thead><tr>
+        <th class="col-head-desc">Edgeband Material</th>
+        <th class="col-head-code">Code</th>
+        <th style="text-align:right;width:110px;" class="col-head-len">EB Length (mm)</th>
+        <th style="width:42px;" class="col-head-nb">NB</th>
+      </tr></thead>
+      <tbody id="tbody-eb">
+        <!--BLOCROW LOOPON=PART LOOPONCONDITION=(MAT<>"") REPEAT=-1 -->
+        <!--BLOCROW LOOPON=EDGEBAND LOOPONCONDITION=(EB_P>=0) REPEAT=-1 -->
+        <tr class="eb-row">
+          <td class="lbl col-desc">[EB_EBMATO.EBMAT_D]</td>
+          <td class="col-code">[EB_EBMATO.EBMAT_C]</td>
+          <td style="text-align:right;" class="col-len">[EB_L]</td>
+          <td class="col-nb">[NB]</td>
+        </tr>
+        <!--/BLOCROW-->
+        <!--/BLOCROW-->
+      </tbody>
+    </table>
+
+    <!-- STOCK static — JS will group these rows -->
+    <div class="nr-section-head" style="margin-top:0;">Sheet stock required &mdash; pull from inventory</div>
+    <table class="nr-table" id="tbl-stock">
+      <thead><tr>
+        <th>Material</th>
+        <th>L &times; W (mm)</th>
+        <th>Thickness</th>
+        <th style="text-align:center;width:100px;">Sheets to pull</th>
+        <th style="width:1px;overflow:hidden;font-size:1px;" class="col-secs">s</th>
+        <th style="width:1px;overflow:hidden;font-size:1px;" class="col-sid">id</th>
+      </tr></thead>
+      <tbody id="tbody-stock">
+        <!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+        <tr class="stock-row">
+          <td class="lbl col-mat">[PROG_NBOARDO.NBOARD_NAME]</td>
+          <td class="col-dim">[PROG_NBOARDO.NBOARD_L] &times; [PROG_NBOARDO.NBOARD_W]</td>
+          <td class="col-thick">[PROG_NBOARDO.NBOARD_T] mm</td>
+          <td class="inv col-qty">[PROG_NSHEETQTY]</td>
+          <td class="col-secs" style="font-size:1px;color:transparent;">[PROGTPS]</td>
+          <td class="col-sid" style="font-size:1px;color:transparent;">[PROGID]</td>
+        </tr>
+        <!--/BLOCROW-->
+      </tbody>
+    </table>
+
+    <!-- INDIVIDUAL SHEETS static -->
+    <div class="nr-section-head" style="margin-top:0;">Individual sheets</div>
+    <table class="nr-table" id="tbl-sheets">
+      <thead><tr>
+        <th style="width:52px;">Sheet #</th>
+        <th>Material</th>
+        <th>L &times; W (mm)</th>
+        <th>Thick.</th>
+        <th style="text-align:center;width:42px;">Qty</th>
+        <th style="text-align:right;width:72px;">CNC Time</th>
+      </tr></thead>
+      <tbody id="tbody-sheets">
+        <!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+        <tr class="sheet-row">
+          <td>[PROGID]</td>
+          <td class="lbl">[PROG_NBOARDO.NBOARD_NAME]</td>
+          <td>[PROG_NBOARDO.NBOARD_L] &times; [PROG_NBOARDO.NBOARD_W]</td>
+          <td>[PROG_NBOARDO.NBOARD_T]</td>
+          <td style="text-align:center;">[PROG_NSHEETQTY]</td>
+          <td style="text-align:right;"><script>document.write(Math.ceil((parseFloat('[PROGTPS]')||0)/60));</script> min</td>
+        </tr>
+        <!--/BLOCROW-->
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="nr-footer">
+    <span>CNC Dept.</span>
+    <span>SWOOD CAM &bull; Nesting Report</span>
+    <span><script>document.write(new Date().toLocaleDateString('en-CA')+' '+new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'}));</script></span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SHEET PAGES — 100% static SWOOD
+     ═══════════════════════════════════ -->
+<!--BLOCROW LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) REPEAT=-1 -->
+<div class="page">
+  <div class="nr-header">
+    <div class="nr-logo-box">
+      <!-- <img src="[RESSOURCE_USER_PATH]/logo.png" style="max-width:64px;max-height:30px;" /> -->
+      <span class="nr-logo-placeholder">logo</span>
+    </div>
+    <div class="nr-header-mid">
+      <div class="nr-meta">Nesting Program &middot; CNC</div>
+      <div class="nr-project-name">[PROJNOM]</div>
+      <div class="nr-badges">
+        <span class="nr-badge">SHEET #[PROGID]</span>
+        <span class="nr-badge">[PROG_NBOARDO.NBOARD_NAME]</span>
+      </div>
+    </div>
+    <div class="nr-header-stats">
+      <div class="nr-stat">
+        <div class="nr-stat-label">Thickness</div>
+        <div class="nr-stat-value">[PROG_NBOARDO.NBOARD_T]</div>
+        <div class="nr-stat-unit">mm</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">Sheet Runs</div>
+        <div class="nr-stat-value">[PROG_NSHEETQTY]</div>
+        <div class="nr-stat-unit">run(s)</div>
+      </div>
+      <div class="nr-stat">
+        <div class="nr-stat-label">CNC Time</div>
+        <div class="nr-stat-value"><script>document.write(Math.ceil((parseFloat('[PROGTPS]')||0)/60));</script></div>
+        <div class="nr-stat-unit">min</div>
+      </div>
+    </div>
+  </div>
+  <div class="nr-body">
+    <div class="nr-img-full"><img src="[IMGPROGRAM_NEST]" alt="Sheet #[PROGID]" /></div>
+    <div class="nr-info-bar">
+      <div class="nr-info-cell"><div class="nr-info-label">Length</div><div class="nr-info-value">[PROG_NBOARDO.NBOARD_L] mm</div></div>
+      <div class="nr-info-cell"><div class="nr-info-label">Width</div><div class="nr-info-value">[PROG_NBOARDO.NBOARD_W] mm</div></div>
+      <div class="nr-info-cell"><div class="nr-info-label">Sheet Runs</div><div class="nr-info-value green">[PROG_NSHEETQTY]</div></div>
+      <div class="nr-info-cell" style="flex:2;"><div class="nr-info-label">CNC File</div><div class="nr-info-value blue"><a href="[PROGPATH]" style="color:#185FA5;">[PROGNAME]</a></div></div>
+      <div class="nr-info-cell" style="flex:2;"><div class="nr-info-label">Comments</div><div class="nr-info-value red">[PROGCOMMENT]</div></div>
+    </div>
+    <div class="nr-section-head">Parts on this sheet</div>
+    <table class="nr-table parts-tbl" data-sid="[PROGID]">
+      <thead><tr>
+        <th style="width:46px;">Pos.</th>
+        <th>Part Name</th>
+        <th style="width:150px;">L &times; W (mm)</th>
+        <th style="width:58px;text-align:center;">Flip</th>
+      </tr></thead>
+      <tbody>
+        <!--BLOCROW REPEAT=-1 LOOPON=PROGRAMPART -->
+        <tr class="part-row">
+          <td><span class="tag-pos">[PROGPART_NESTING_ILABEL]</span></td>
+          <td class="lbl pname">[PROGPART_PARTO.NOM]</td>
+          <td class="plw">[PROGPART_PARTO.PANEL.PAN_LWEB] &times; [PROGPART_PARTO.PANEL.PAN_WWEB]</td>
+          <td style="text-align:center;"><span class="tag-noflip">&mdash;</span></td>
+        </tr>
+        <!--/BLOCROW-->
+      </tbody>
+    </table>
+  </div>
+  <div class="nr-footer">
+    <span>CNC Dept.</span>
+    <span>SWOOD CAM &bull; Nesting Report</span>
+    <span>Sheet #[PROGID] &nbsp;&bull;&nbsp; [PROG_NBOARDO.NBOARD_NAME] [PROG_NBOARDO.NBOARD_T]mm</span>
+  </div>
+</div>
+<!--/BLOCROW-->
+
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+
+<!-- ═══════════════════════════════════════════════════════
+     JS — enhances static tables if DOMContentLoaded fires
+     If it doesn't fire, static data is still fully visible
+     Reads textContent from VISIBLE rendered cells (not hidden)
+     ═══════════════════════════════════════════════════════ -->
+<script type="text/javascript">
+document.addEventListener("DOMContentLoaded", function() {
+
+  function ct(el) { return el ? (el.textContent||el.innerText||'').replace(/\u00A0/g,'').trim() : ''; }
+
+  /* ── GROUP STOCK ── */
+  var stockRows = document.querySelectorAll('#tbody-stock .stock-row');
+  if (stockRows.length) {
+    var matMap={}, matOrder=[], totalMin=0;
+    stockRows.forEach(function(r) {
+      var mat=ct(r.querySelector('.col-mat')), dim=ct(r.querySelector('.col-dim')),
+          thick=ct(r.querySelector('.col-thick')), qty=parseInt(ct(r.querySelector('.col-qty')))||0,
+          secs=parseFloat(ct(r.querySelector('.col-secs')))||0;
+      if (!mat) return;
+      totalMin += Math.ceil(secs/60);
+      var k=mat+'||'+thick;
+      if (!matMap[k]){matMap[k]={mat:mat,dim:dim,thick:thick,total:0};matOrder.push(k);}
+      matMap[k].total += qty;
+    });
+    var tb=document.getElementById('tbody-stock');
+    if (tb && matOrder.length) {
+      tb.innerHTML = matOrder.map(function(k){
+        var d=matMap[k];
+        return '<tr><td class="lbl">'+d.mat+'</td><td>'+d.dim+'</td><td>'+d.thick+'</td><td class="inv">'+d.total+'</td><td style="display:none;"></td><td style="display:none;"></td></tr>';
+      }).join('');
+    }
+    /* Add total row to sheets table */
+    var tbS=document.getElementById('tbody-sheets');
+    if (tbS && totalMin) {
+      var tr=document.createElement('tr');
+      tr.className='total-tr';
+      tr.innerHTML='<td colspan="5">Total CNC time</td><td style="text-align:right;">'+totalMin+' min</td>';
+      tbS.appendChild(tr);
+    }
+    /* Hide extra header cols */
+    var ths=document.querySelectorAll('#tbl-stock .col-secs, #tbl-stock .col-sid');
+    ths.forEach(function(el){el.style.display='none';});
+  }
+
+  /* ── GROUP EDGEBAND ── */
+  var ebRows = document.querySelectorAll('#tbody-eb .eb-row');
+  if (ebRows.length) {
+    var ebMap={}, ebOrder=[];
+    ebRows.forEach(function(r) {
+      var desc=ct(r.querySelector('.col-desc')), code=ct(r.querySelector('.col-code')),
+          len=parseFloat(ct(r.querySelector('.col-len')))||0, nb=parseFloat(ct(r.querySelector('.col-nb')))||0;
+      if (!code) return;
+      var ri=len<101?105:len<127?80:len<152?54:28;
+      var k=code+'||'+desc;
+      if (!ebMap[k]){ebMap[k]={desc:desc,code:code,total:0};ebOrder.push(k);}
+      ebMap[k].total += (len+ri)*nb;
+    });
+    var tbEB=document.getElementById('tbody-eb');
+    if (tbEB && ebOrder.length) {
+      tbEB.innerHTML = ebOrder.map(function(k){
+        var d=ebMap[k], m=(d.total*0.001).toFixed(2), ft=((d.total*0.001)/0.3048).toFixed(2);
+        return '<tr><td class="lbl">'+d.desc+'</td><td>'+d.code+'</td><td style="text-align:right;">'+m+' m ('+ft+' ft)</td><td style="display:none;"></td></tr>';
+      }).join('');
+      /* Update header */
+      var h=document.querySelector('#tbl-eb thead tr');
+      if(h) h.innerHTML='<th>Edgeband Material</th><th>Code</th><th style="text-align:right;width:130px;">Total Length</th>';
+    }
+  }
+
+  /* ── GROUP PARTS per sheet ── */
+  document.querySelectorAll('.parts-tbl').forEach(function(tbl) {
+    var rows=tbl.querySelectorAll('.part-row');
+    var grouped={}, order=[], total=0;
+    rows.forEach(function(r){
+      var name=ct(r.querySelector('.pname')), lw=ct(r.querySelector('.plw'));
+      if (!name) return;
+      if (!grouped[name]){grouped[name]={lw:lw,count:0};order.push(name);}
+      grouped[name].count++;
+    });
+    order.forEach(function(n){total+=grouped[n].count;});
+    var thead=tbl.querySelector('thead tr');
+    if (thead) thead.innerHTML='<th>Part Name</th><th style="width:150px;">L &times; W (mm)</th><th style="width:80px;text-align:center;">Pcs / run</th><th style="width:58px;text-align:center;">Flip</th>';
+    var tbody=tbl.querySelector('tbody');
+    if (tbody) {
+      tbody.innerHTML=order.map(function(name){
+        var g=grouped[name];
+        return '<tr><td class="lbl">'+name+'</td><td>'+g.lw+'</td><td style="text-align:center;font-weight:600;">'+g.count+'</td><td style="text-align:center;"><span class="tag-noflip">&mdash;</span></td></tr>';
+      }).join('');
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

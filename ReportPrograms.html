@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Programs</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+	<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+		<tr>
+			<td width="110" height="50" align="left" valign="center">
+				<table border="0">
+					<tr>
+						<td><script>document.write(dict.Programs);</script></td>
+					</tr>
+				</table>
+			</td>
+			<td align="center" valign="middle">[PROJNOM]</td>
+			<td align="center" valign="middle" width="40">
+			<a href="[HTMLLABELSPROG]" style="text-decoration:none;">
+			<img  src="[RESSOURCE_USER_PATH]/labels.jpg" alt="Labels" width="30" height="30" border="0" 
+				onmouseover="this.src='[RESSOURCE_USER_PATH]/labelsOn.jpg';"
+				onmouseout="this.src='[RESSOURCE_USER_PATH]/labels.jpg';"
+				/>
+			</a>
+			</td>
+		</tr>
+	</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<div class="print">
+	<!--BLOCROW LOOPON=PROGRAM REPEAT=-1 -->
+		<table cellpadding="0" width="100%" id="cadre_tableau">
+			<tr>
+				<td class="img-prg">
+					<a href="[WEB_PROGRAM_DETAILS]">
+						<img align="center" valign="center" src="[IMGPROGRAM]" class="img-prg">
+					</a>
+				</td>
+				<td>
+					<table style='border-collapse: Collapse' width="100%" height="100%">
+						<tr height="24px">
+							<td width="100"><b><script>document.write(dict.Part);</script></b></td>
+							<td width="20%">[DESC]</td>
+							<td width="100"><b><script>document.write(dict.Material);</script></b></td>
+							<td width="20%">[MAT]</td>
+							<td width="100"><b><script>document.write(dict.Quantity);</script></b></td>
+							<td width="20%">
+								<script>
+								var pQty=[PROJECT_QTY];
+								if ((pQty=='&nbsp;')||(pQty==0)){
+									document.write ([NB]);
+								}
+								else {
+									document.write (Math.round([NB]*[PROJECT_QTY]));
+								}
+								</script>
+							</td>
+						</tr>
+						<tr height="24px">
+							<td><b><script>document.write(dict.Length);</script></b></td>
+							<td>[PROGBX]</td>
+							<td><b><script>document.write(dict.Width);</script></b></td>
+							<td>[PROGBY]</td>
+							<td><b><script>document.write(dict.Thickness);</script></b></td>
+							<td>[PROGBZ]</td>
+						</tr>
+						<tr height="24px">
+							<td><b><script>document.write(dict.StockLength);</script></b></td>
+							<td>[PANEL.PAN_STL]</td>
+							<td><b><script>document.write(dict.StockWidth);</script></b></td>
+							<td>[PANEL.PAN_STW]</td>
+							<td><b><script>document.write(dict.Time);</script><b></td>
+							<td>[PROGTPS]</td>
+						</tr>
+						<tr height="24px">
+							<td><b><script>document.write(dict.Program);</script></b></td>
+							<td colspan="5">[PROGPATH]</td>
+						</tr>
+						<tr height="48px">
+							<td colspan="6" valign="top" ><b><script>document.write(dict.Comments);</script> : </b><font color="red" size="4px">[PROGCOMMENT]</font></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<table height="2px"><tr><td></td></tr></table>
+	<!--/BLOCROW-->
+</div>
+<object type="text/html" data="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px"></object>
+</body>
+</html>

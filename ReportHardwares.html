@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Hardwares</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+	<tr>
+		<td width="110" height="50" align="left" valign="center">
+			<table border="0">
+				<tr>
+					<td><script>document.write(dict.Hardware);</script></td>
+				</tr>
+			</table>
+		</td>
+		<td align="center" valign="middle">[PROJNOM]</td>
+		<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</td>
+	</tr>
+</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<table class="table_corp_page" >
+	<tr>
+		<td align="left" class="corp_page_hardwares2">
+		<div class="print">
+			<!--BLOCROW LOOPON=TYPEDOBJECT  LOOPONCONDITION=TOTYPE="HA" REPEAT=-1 ORDERBY=DESC -->
+			<table id="cadre_tableau_hardwares" cellpadding="0">
+				<tr>
+					<td align="left" valign="middle"><img src="[IMGHARDWARE]" width="100" border="0"></td>
+					<td width="100%" valign="top">
+						<table width="100%" cellpadding="2" cellspacing="0" style='border-collapse: Collapse'>
+							<tr width="100%">
+								<td width="50%"><b><script>document.write(dict.Name);</script>: </b>[NOM]
+									<script>
+										var pName='[NOM]';
+										if (pName=='&nbsp;'){
+											document.write('[NOM]');
+										}
+										else {
+											document.write('[DESC]');
+										}
+									</script>
+								</td>
+								<td width="50%"><b><script>document.write(dict.Quantity);</script>: </b>
+									<script>
+									var pQty=[PROJECT_QTY];
+									if ((pQty=='&nbsp;')||(pQty==0)){
+										document.write ([NB]);
+									}
+									else {
+										document.write (Math.round([NB]*[PROJECT_QTY]));
+									}
+									</script>
+									[Unit]
+								</td>
+							</tr>
+							<tr>
+								<td><b><script>document.write(dict.Supplier);</script>: </b>[TO_Q_F]</td>
+								<td><b><script>document.write(dict.Material);</script>: </b>[Material]</td>
+							</tr>	
+							<tr>
+								<td><b><script>document.write(dict.Reference);</script></b> : [TO_Q_R]</td>
+								<td><b>Cost: </b>[TO_Q_UC] [REPORTCURRENCYSYMBOL]</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+			<!--/BLOCROW-->
+		</div>
+		</td>
+	</tr>
+</table>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

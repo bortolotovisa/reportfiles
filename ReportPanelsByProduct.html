@@ -1,0 +1,614 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>PanelsByProduct</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<script>
+	var LocalCost=0;		
+</script>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+	<tr>
+		<td width="220" height="50" align="left" valign="center">
+			<table border="0">
+				<tr>
+					<td><script>document.write(dict.PANELS);</script></td>
+				</tr>
+			</table>
+		</td>
+		<td align="center" valign="middle">[PROJNOM]</td>
+		<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</td>
+	</tr>
+</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<div class="print">
+	<table width="100%" cellpadding="2" cellspacing="0" align="center">
+
+<!--BLOCPRODUCT REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=TO_PRODUCT_NAME LOOPONCONDITION="(TOTYPES='TO_PRODUCT')" -->
+		<tr>
+			<td align="left">
+				<script>
+					LocalCost=0;		
+				</script>
+				<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+					<tr>
+						<td width="100%">
+							<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+								<tr class="cellule_menu"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><b>[TO_PRODUCT_NAME]</b></a></td></tr>
+								<tr>
+									<td rowspan="1000" align="center">
+										<img align="center" valign="center" src="[IMGPRODUCT]" class="img-stock"></a>
+									</td>
+									<td width="17.25%"><script>document.write(dict.Quantity);</script>:
+										<script>
+											var pQty=[PROJECT_QTY];
+											if ((pQty=='&nbsp;')||(pQty==0)){
+												document.write ([NB]);
+											}
+											else {
+												document.write (Math.round([NB]*[PROJECT_QTY]));
+											}
+										</script>
+									</td>
+								</tr>
+								
+							</table>
+						</td>
+					</tr>
+				</table>
+				
+				
+			</td>
+		</tr>
+
+	<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=(TOTYPES="TO_REPORT_PART")AND(NOT(MULTIBODYPART)) -->
+		<tr>
+			<td align="left">
+				<script>
+					LocalCost=0;		
+				</script>
+				<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+					<tr>
+						<td width="100%">
+							<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+								<tr class="cellule_menu_panel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>
+									<script>
+										var pNumPanel='[NUM_PANEL_EXT]';
+										if ((pNumPanel=='&nbsp;')||(pNumPanel==0)){
+											document.write ('[NOM]');
+										}
+										else {
+											document.write ('[NUM_PANEL_EXT]');
+										}
+									</script>
+									</b></a></td>
+								</tr>
+								<tr>
+									<td rowspan="1000" align="center">
+									<!--BLOCROW2 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->
+										<a href="[WEB_PANEL_DETAILS]">
+											<img align="center" valign="center" src="[IMGPANEL]" class="img-stock"></a>
+										</a>
+									<!--/BLOCROW2-->									
+									</td>
+									<td width="40%"></td>
+									<td width="20%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+									<td width="20%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+									<td width="20%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>
+								</tr>
+								<tr>
+									<td><script>document.write(dict.DimensionsStock);</script></td>							
+									<td><center><b>[PANEL.PAN_STL]</b></center></td>
+									<td><center><b>[PANEL.PAN_STW]</b></center></td>
+									<td><center><b>[PANEL.PAN_STT]</b></center></td>
+								</tr>
+								<tr>
+									<!--BLOCROW3 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->	
+										<td><script>document.write(dict.Material);</script></td>										
+										<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+										<td><center>[ST_MATO.MAT_DESC]</center></td>
+									<!--/BLOCROW3-->	
+								</tr>
+								<!--BLOCROW4 LOOPON=STOCK LOOPONCONDITION=(ST_MATO.MAT_TYPE=1) REPEAT=-1 -->		
+								<tr>								
+									<td><script>document.write(dict.Laminate);</script> ([ST_N])</td>		
+									<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+									<td><center>[ST_MATO.MAT_T]</center></td>
+								</tr>
+								<!--/BLOCROW4-->	
+								<!--BLOCROW5 LOOPON=EDGEBAND REPEAT=-1 -->	
+								<tr>								
+									<td><script>document.write(dict.Edgeband);</script>([EB_P])</td>		
+									<td colspan="2"><center>[EB_EBMATO.EBMAT_C]</center></td>								
+									<td><center>[EB_EBMATO.EBMAT_T]</center></td>
+								</tr>
+								<!--/BLOCROW5-->	
+								<tr>	
+									<td colspan="1"><script>document.write(dict.Description);</script>: [DESC]</td>
+									<td colspan="2"><script>document.write(dict.Part);</script>: [NOM]</td>
+									<td colspan="1"><script>document.write(dict.Quantity);</script>:
+										<script>
+										var pQty=[PROJECT_QTY];
+										if ((pQty=='&nbsp;')||(pQty==0)){
+											document.write ([NB]);
+										}
+										else {
+											document.write (Math.round([NB]*[PROJECT_QTY]));
+										}
+										</script>
+									</td>
+								</tr>
+								<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+								<script>
+									if (LocalCost==0)  
+									{ 
+									document.write('<tr height="12">');
+									document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+									document.write('</tr>');
+									}
+									LocalCost=LocalCost+1;
+								</script>
+								<tr>
+									<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+									<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>										
+									<td><center>[ST_MATO.MAT_DESC]</center></td>
+								</tr>	
+								<!--/BLOCROW6-->
+							</table>
+						</td>
+					</tr>
+				</table>
+				
+				
+			</td>
+		</tr>
+	<!--/BLOCPANELREPORTED -->
+
+	<!--BLOCROW LOOPON=PART LOOPONCONDITION=(MULTIBODYPART) REPEAT=-1 -->
+	<tr>
+		<td align="left">
+			<script>
+				LocalCost=0;		
+			</script>
+			<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+					<td width="100%">
+						<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+								<tr class="cellule_menu_panel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>[NUM_PANEL_EXT]</b></a></td></tr>
+							<tr>
+								<td width="10%" rowspan="1000" align="center">
+									<a href="[WEB_PANEL_DETAILS_MULTIBODY]">
+										<img align="center" valign="center" src="[IMGMULTIBODYPART]" class="img-stock"></a>
+									</a>
+								</td>
+							<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+							<script>
+								if (LocalCost==0)  
+								{ 
+								document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+								}
+								LocalCost=LocalCost+1;
+							</script>
+							</tr>
+							<tr>
+								<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+								<td><center>[ST_MATO.MAT_NAME]</center></td>
+							</tr>
+							<!--/BLOCROW6-->
+						</table>
+					</td>
+			</table>
+			
+			
+		</td>
+	</tr>
+	<!--/BLOCROW-->
+
+	<!--BLOCASSPARTSLINKED REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 ORDERBY=NUM_PANEL_EXT LOOPONCONDITION=((TOTYPES)CONTAINS"TO_ASM_PARTS_LINKED") -->
+		
+		<!--BLOCPARTSLINKED REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=(TOTYPE="TO_MAIN_PART") -->
+		<tr>
+			<td align="left">
+				<script>
+					LocalCost=0;		
+				</script>
+				<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+					<tr>
+						<td width="100%">
+							<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+									<tr class="cellule_menu_panel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>[TO_NUM_PANEL_EXT]</b></a></td></tr>
+								<tr>
+									<td rowspan="1000" align="center">
+									<!--BLOCROW2 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->
+										<a href="[WEB_PANEL_DETAILS]">
+											<img align="center" valign="center" src="[IMGPANEL]" class="img-stock"></a>
+										</a>
+									<!--/BLOCROW2-->									
+									</td>
+									<td width="40%"></td>
+									<td width="20%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+									<td width="20%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+									<td width="20%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>
+								</tr>
+								<tr>
+									<td><script>document.write(dict.DimensionsStock);</script></td>							
+									<td><center><b>[PANEL.PAN_STL]</b></center></td>
+									<td><center><b>[PANEL.PAN_STW]</b></center></td>
+									<td><center><b>[PANEL.PAN_STT]</b></center></td>
+								</tr>
+								<tr>
+									<!--BLOCROW3 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->	
+										<td><script>document.write(dict.Material);</script></td>										
+										<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+										<td><center>[ST_MATO.MAT_DESC]</center></td>
+									<!--/BLOCROW3-->	
+								</tr>
+								<!--BLOCROW4 LOOPON=STOCK LOOPONCONDITION=(ST_MATO.MAT_TYPE=1) REPEAT=-1 -->		
+								<tr>								
+									<td><script>document.write(dict.Laminate);</script> ([ST_N])</td>		
+									<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+									<td><center>[ST_MATO.MAT_T]</center></td>
+								</tr>
+								<!--/BLOCROW4-->	
+								<!--BLOCROW5 LOOPON=EDGEBAND REPEAT=-1 -->	
+								<tr>								
+									<td><script>document.write(dict.Edgeband);</script>([EB_P])</td>		
+									<td colspan="2"><center>[EB_EBMATO.EBMAT_C]</center></td>								
+									<td><center>[EB_EBMATO.EBMAT_T]</center></td>
+								</tr>
+								<!--/BLOCROW5-->	
+								<tr>	
+									<td colspan="1"><script>document.write(dict.Description);</script>: [DESC]</td>
+									<td colspan="2"><script>document.write(dict.Part);</script>: [NOM]</td>
+									<td colspan="1"><script>document.write(dict.Quantity);</script>:
+										<script>
+										var pQty=[PROJECT_QTY];
+										if ((pQty=='&nbsp;')||(pQty==0)){
+											document.write ([NB]);
+										}
+										else {
+											document.write (Math.round([NB]*[PROJECT_QTY]));
+										}
+										</script>
+									</td>
+								</tr>
+								<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+								<script>
+									if (LocalCost==0)  
+									{ 
+									document.write('<tr height="12">');
+									document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+									document.write('</tr>');
+									}
+									LocalCost=LocalCost+1;
+								</script>
+								<tr>
+									<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+									<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>										
+									<td><center>[ST_MATO.MAT_DESC]</center></td>
+								</tr>	
+								<!--/BLOCROW6-->
+							</table>
+						</td>
+					</tr>
+				</table>
+				
+				
+			</td>
+		</tr>
+		<!--/BLOCPARTSLINKED -->
+
+			<!--BLOCCHILDPART REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 LOOPON_FORCEGETCHILDOBJECTS=1 LOOPONCONDITION=(TOTYPE="TO_CHILD_PART") -->
+			<tr>
+				<td align="left">
+					<script>
+						LocalCost=0;		
+					</script>
+					<table cellspacing="0.5" width="90%" id="cadre_tableau_debit" style="margin-left: 10%;" >
+						<tr>
+							<td width="100%">
+								<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+										<tr class="cellule_menu_subpanel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>[NUM_CHILD_PART_INT]</b></a></td></tr>
+									<tr>
+										<td rowspan="1000" align="center">
+										<!--BLOCROW2 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->
+											<a href="[WEB_PANEL_DETAILS]">
+												<img align="center" valign="center" src="[IMGPANEL]" class="img-stock"></a>
+											</a>
+										<!--/BLOCROW2-->									
+										</td>
+										<td width="40%"></td>
+										<td width="20%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+										<td width="20%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+										<td width="20%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>
+									</tr>
+									<tr>
+										<td><script>document.write(dict.DimensionsStock);</script></td>							
+										<td><center><b>[PANEL.PAN_STL]</b></center></td>
+										<td><center><b>[PANEL.PAN_STW]</b></center></td>
+										<td><center><b>[PANEL.PAN_STT]</b></center></td>
+									</tr>
+									<tr>
+										<!--BLOCROW3 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->	
+											<td><script>document.write(dict.Material);</script></td>										
+											<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+											<td><center>[ST_MATO.MAT_DESC]</center></td>
+										<!--/BLOCROW3-->	
+									</tr>
+									<!--BLOCROW4 LOOPON=STOCK LOOPONCONDITION=(ST_MATO.MAT_TYPE=1) REPEAT=-1 -->		
+									<tr>								
+										<td><script>document.write(dict.Laminate);</script> ([ST_N])</td>		
+										<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+										<td><center>[ST_MATO.MAT_T]</center></td>
+									</tr>
+									<!--/BLOCROW4-->	
+									<!--BLOCROW5 LOOPON=EDGEBAND REPEAT=-1 -->	
+									<tr>								
+										<td><script>document.write(dict.Edgeband);</script>([EB_P])</td>		
+										<td colspan="2"><center>[EB_EBMATO.EBMAT_C]</center></td>								
+										<td><center>[EB_EBMATO.EBMAT_T]</center></td>
+									</tr>
+									<!--/BLOCROW5-->	
+									<tr>	
+										<td colspan="1"><script>document.write(dict.Description);</script>: [DESC]</td>
+										<td colspan="2"><script>document.write(dict.Part);</script>: [NOM]</td>
+										<td colspan="1"><script>document.write(dict.Quantity);</script>:
+											<script>
+											var pQty=[PROJECT_QTY];
+											if ((pQty=='&nbsp;')||(pQty==0)){
+												document.write ([NB]);
+											}
+											else {
+												document.write (Math.round([NB]*[PROJECT_QTY]));
+											}
+											</script>
+										</td>
+									</tr>
+									<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+									<script>
+										if (LocalCost==0)  
+										{ 
+										document.write('<tr height="12">');
+										document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+										document.write('</tr>');
+										}
+										LocalCost=LocalCost+1;
+									</script>
+									<tr>
+										<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+										<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>										
+										<td><center>[ST_MATO.MAT_DESC]</center></td>
+									</tr>	
+									<!--/BLOCROW6-->
+								</table>
+							</td>
+						</tr>
+					</table>
+					
+					
+				</td>
+			</tr>
+
+			<!--/BLOCCHILDPART -->
+
+	<!--/BLOCASSPARTSLINKED -->
+
+<!--/BLOCPRODUCT -->
+
+<!--BLOCPRODUCTPART REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=TO_PRODUCT_NAME LOOPONCONDITION="(TOTYPES='TO_PRODUCT;TO_REPORT_PART')AND(NOT(MULTIBODYPART))" -->
+<tr>
+		<td align="left">
+			<script>
+				LocalCost=0;		
+			</script>
+			<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+				<tr>
+					<td width="100%">
+						<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+							<tr class="cellule_menu"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><b>[TO_PRODUCT_NAME]</b></a></td></tr>
+							<tr>
+								<td rowspan="1000" align="center">
+									<img align="center" valign="center" src="[IMGPRODUCT]" class="img-stock"></a>
+								</td>
+								<td width="17.25%"><script>document.write(dict.Quantity);</script>:
+									<script>
+										if (0==0){
+											document.write (1);
+										}
+										else {document.write (Math.round(1*0));}
+									</script>
+								</td>
+							</tr>
+							
+						</table>
+					</td>
+				</tr>
+			</table>
+			
+			
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left">
+			<script>
+				LocalCost=0;		
+			</script>
+			<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+				<tr>
+					<td width="100%">
+						<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+							<tr class="cellule_menu_panel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>[NUM_PANEL_EXT]</b></a></td></tr>
+							<tr>
+								<td rowspan="1000" align="center">
+								<!--BLOCROW2 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->
+									<a href="[WEB_PANEL_DETAILS]">
+										<img align="center" valign="center" src="[IMGPANEL]" class="img-stock"></a>
+									</a>
+								<!--/BLOCROW2-->									
+								</td>
+								<td width="40%"></td>
+								<td width="20%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+								<td width="20%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+								<td width="20%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>
+							</tr>
+							<tr>
+								<td><script>document.write(dict.DimensionsStock);</script></td>							
+								<td><center><b>[PANEL.PAN_STL]</b></center></td>
+								<td><center><b>[PANEL.PAN_STW]</b></center></td>
+								<td><center><b>[PANEL.PAN_STT]</b></center></td>
+							</tr>
+							<tr>
+								<!--BLOCROW3 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)='CORE') REPEAT=-1 -->	
+									<td><script>document.write(dict.Material);</script></td>										
+									<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+									<td><center>[ST_MATO.MAT_DESC]</center></td>
+								<!--/BLOCROW3-->	
+							</tr>
+							<!--BLOCROW4 LOOPON=STOCK LOOPONCONDITION=(ST_MATO.MAT_TYPE=1) REPEAT=-1 -->		
+							<tr>								
+								<td><script>document.write(dict.Laminate);</script> ([ST_N])</td>		
+								<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>								
+								<td><center>[ST_MATO.MAT_T]</center></td>
+							</tr>
+							<!--/BLOCROW4-->	
+							<!--BLOCROW5 LOOPON=EDGEBAND REPEAT=-1 -->	
+							<tr>								
+								<td><script>document.write(dict.Edgeband);</script>([EB_P])</td>		
+								<td colspan="2"><center>[EB_EBMATO.EBMAT_C]</center></td>								
+								<td><center>[EB_EBMATO.EBMAT_T]</center></td>
+							</tr>
+							<!--/BLOCROW5-->	
+							<tr>	
+								<td colspan="1"><script>document.write(dict.Description);</script>: [DESC]</td>
+								<td colspan="2"><script>document.write(dict.Part);</script>: [NOM]</td>
+								<td colspan="1"><script>document.write(dict.Quantity);</script>:
+									<script>
+									var pQty=[PROJECT_QTY];
+									if ((pQty=='&nbsp;')||(pQty==0)){
+										document.write ([NB]);
+									}
+									else {
+										document.write (Math.round([NB]*[PROJECT_QTY]));
+									}
+									</script>
+								</td>
+							</tr>
+							<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+							<script>
+								if (LocalCost==0)  
+								{ 
+								document.write('<tr height="12">');
+								document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+								document.write('</tr>');
+								}
+								LocalCost=LocalCost+1;
+							</script>
+							<tr>
+								<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+								<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>										
+								<td><center>[ST_MATO.MAT_DESC]</center></td>
+							</tr>	
+							<!--/BLOCROW6-->
+						</table>
+					</td>
+				</tr>
+			</table>
+			
+			
+		</td>
+	</tr>
+
+<!--/BLOCPRODUCTPART -->
+
+<!--BLOCPRODUCTPARTMULTIBODY REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=TO_PRODUCT_NAME LOOPONCONDITION="(TOTYPES='TO_PRODUCT;TO_REPORT_PART')AND(MULTIBODYPART)" -->
+<tr>
+	<td align="left">
+		<script>
+			LocalCost=0;		
+		</script>
+		<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+			<tr>
+				<td width="100%">
+					<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+						<tr class="cellule_menu"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#FFFFFF"><b>[TO_PRODUCT_NAME]</b></a></td></tr>
+						<tr>
+							<td rowspan="1000" align="center">
+								<img align="center" valign="center" src="[IMGPRODUCT]" class="img-stock"></a>
+							</td>
+							<td width="17.25%"><script>document.write(dict.Quantity);</script>:
+								<script>
+									if (0==0){
+										document.write (1);
+									}
+									else {document.write (Math.round(1*0));}
+								</script>
+							</td>
+						</tr>
+						
+					</table>
+				</td>
+			</tr>
+		</table>
+		
+		
+	</td>
+</tr>
+
+<tr>
+	<td align="left">
+		<script>
+			LocalCost=0;		
+		</script>
+		<table cellspacing="0.5" width="100%" id="cadre_tableau_debit" >
+				<td width="100%">
+					<table width="100%" cellspacing="0" style='border-collapse: Collapse'>
+							<tr class="cellule_menu_panel"><td colspan="5" height="20" align="center" valign="middle"><a style="text-decoration:none; color:#000000"><b>[NOM]</b></a></td></tr>
+						<tr>
+							<td width="10%" rowspan="1000" align="center">
+								<a href="[WEB_PANEL_DETAILS_MULTIBODY]">
+									<img align="center" valign="center" src="[IMGMULTIBODYPART]" class="img-stock"></a>
+								</a>
+							</td>
+						<!--BLOCROW6 LOOPON=STOCK LOOPONCONDITION=(UCASE(ST_N)<>'CORE') REPEAT=-1 -->
+						<script>
+							if (LocalCost==0)  
+							{ 
+							document.write('<td colspan="4"><b><center>'+dict.PanelComponents+'</center></b></td>');
+							}
+							LocalCost=LocalCost+1;
+						</script>
+						</tr>
+						<tr>
+							<td><script>document.write(dict.Dimensions);</script> [ST_L]x[ST_W]x[ST_T]</td>	
+							<td><center>[ST_MATO.MAT_NAME]</center></td>
+						</tr>
+						<!--/BLOCROW6-->
+					</table>
+				</td>
+		</table>
+		
+		
+	</td>
+</tr>
+
+<!--/BLOCPRODUCTPARTMULTIBODY -->
+		<tr><td></td></tr>
+	</table>
+</div>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

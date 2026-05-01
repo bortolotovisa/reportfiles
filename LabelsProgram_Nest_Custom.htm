@@ -1,0 +1,324 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<title>Document sans titre</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+	<style type="text/css" media="all">
+		@media print {
+			.noprint {
+				display: none;
+			}
+		}
+@media print {
+      table { page-break-after:auto }
+  tr    { page-break-inside:avoid; page-break-after:auto }
+  td    { page-break-inside:avoid; page-break-after:auto }
+}
+
+		body {
+			padding: 0mm;
+			margin: 0mm;
+			width: 101.6mm;
+			height: 101.6mm;
+			table-layout: fixed;
+		}
+		
+		.page {
+			background-color: #FFFFFF;
+			padding: 0mm;
+			margin: 0mm;
+			width: 101.6mm;
+			height: 101.6mm;
+			position: relative;
+			top: 0mm;
+			page-break-inside: always;
+		}
+
+		.labels_table {
+			left: 0mm;
+			top: 0mm;
+			position: absolute;
+			padding: 0mm;
+			margin: 0mm;
+			table-layout: fixed;
+			border-spacing: 0;
+			border-color:black;
+			border-style: none;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.label_frame {
+			width: 101.6mm;
+			height: 101.6mm;
+			top: 0mm;
+			left: 0mm;
+			table-layout: fixed;
+			padding-right: 0mm;
+			padding-left: 0mm;
+			padding-bottom: 0mm;
+			margin: 0mm;
+			padding-top: 0mm;
+			border-color:black;
+			border-style: dashed;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.labels_separator {
+			width: 8mm;
+			height: 10m;
+			top: 0mm;
+			left: 0mm;
+			table-layout: fixed;
+			padding: 0mm;
+			margin: 0mm;
+			border: none;
+		}
+
+		.page_separator {
+			height: 1.5875mm;
+		}
+
+		.label_div {
+			width: 100%;
+			height:100%;
+			
+		}
+
+		.label_content {
+			width: 100%;
+			height:100%;
+			font-size: small;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			border-color:black;
+			border-style: none;
+			border-width:1px;
+			border-collapse: Collapse;
+		}
+
+		.label_content img {
+			height: auto; 
+			width: auto;
+			max-height: 40mm;
+
+		}
+
+		.label_content td {
+			height: 2mm; 
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			border-color:black;
+			border-style: solid;
+			border-width:0.1mm;
+			border-collapse: Collapse;
+			text-align: left;
+		}
+
+	</style>
+	<meta content="MSHTML 6.00.6001.18148" name="GENERATOR">
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+
+	<script language="JavaScript">
+		var id_label = 0;
+		var number_labels_by_row = 1;
+		var number_labels_by_column = 1;
+		var number_labels_by_page = number_labels_by_row*number_labels_by_column;
+	</script>
+</head>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<body>
+	<div class="page">
+		<table class="labels_table" cellpadding="0">
+			<!--BLOCPROG REPEAT=-1 LOOPON=PROGRAM LOOPONCONDITION=(PROGTYPE=2) -->
+			
+			<!--BLOCPPART REPEAT=-1 LOOPON=PROGRAMPART -->
+			<script>
+				id_label = id_label + 1;
+				n = parseInt(id_label);
+				if ((n%number_labels_by_row)==1) {
+					document.write('<tr>');
+				}
+				else {
+					document.write('<td class="labels_separator"></td>');
+				}
+			</script>
+			<!--BLOCCOL REPEAT=1 LOOPON=PROGRAMPART -->
+			<td class="label_frame">
+				<div class="label_div">
+					<table class="label_content">
+						
+						<tr>
+    <td colspan="15">
+        <table style="width:100%; border:2px solid black; padding:1mm; border-collapse:collapse;">
+            <tr>
+                <td colspan="5">
+                    work order: <b>[SWCPWORK_ORDER]</b>
+                </td>
+                <td colspan="10">
+                    part id: <b>[SWCPPART_ID]</b>
+                </td>
+            </tr>               
+                                    
+            <tr>
+                <td colspan="5">
+                    Client: <b>[SWCPPROJECT_CLIENT]</b>
+                </td>
+                <td colspan="10">
+                    Proj.: [SWCPPROJECT_NAME]
+                </td>
+            </tr>
+            <tr>
+                <td colspan="15">
+                    Item Name: <b>[SWCPITEM_NAME]</b>
+                </td>
+            </tr>                   
+            <tr>
+                <td colspan="15">
+                    SW Part ID: [PROGPART_PARTO.NOM]
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+
+								
+						
+						
+						<tr>
+							<td  colspan="15">
+								CNC Program: [PROGNAME]
+							</td>
+						</tr>
+
+
+
+
+						<tr>
+							<td colspan="4">
+								Sheet # <b>[PROGID]</b>
+							</td>
+							<td colspan="11">
+								Nested Position : <b>[PROGPART_NESTING_ILABEL]</b>
+							</td>
+						</tr>
+						<tr>
+							<td  colspan="15">
+								Material: <b>[PROGPART_PARTO.MAT]</b>
+							</td>
+						</tr>
+						<tr>
+							<td  colspan="6">
+								L: [PROGPART_PARTO.PANEL.PAN_LWEB] mm
+							</td>
+							<td  colspan="2">
+								W: [PROGPART_PARTO.PANEL.PAN_WWEB] mm
+							</td>
+							<td  colspan="4">
+								QTY: <b>[PROGPART_PARTO.NB]</b>
+
+
+								<!--BLOCROW LOOPON=PART REPEAT=1 -->
+								<center><b><script>
+								var pQty=[PROJECT_QTY];
+								if ((pQty=='&nbsp;')||(pQty==0)){
+									document.write ([NB]);
+								}
+								else {
+									document.write (Math.round([NB]*[PROJECT_QTY]));
+								}
+								</script></b></center>
+								<!--/BLOCROW-->                                                     
+								
+
+							</td>
+						</tr>
+
+
+
+    <td colspan="7">
+        <img src="[PROGPART_PARTO.PANEL.IMGPROGPART_NEST]">
+    </td>
+    <td colspan="8" valign="top">
+        <div id="edge">
+            <table style="width:100%;">
+<tr>
+                    <td colspan="2" style="text-align: center;">Edge Instr.</td>  
+                    
+                </tr>
+
+                <tr>
+                    <td colspan="1">Side</td>  
+                    <td colspan="1">Order</td>
+                </tr>
+                <tr>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBF.EB_STOCKPOSITION]</td>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBF.EB_P]</td>
+                </tr>
+                <tr>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBR.EB_STOCKPOSITION]</td>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBR.EB_P]</td>
+                </tr>
+                <tr>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBB.EB_STOCKPOSITION]</td>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBB.EB_P]</td>
+                </tr>
+                <tr>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBL.EB_STOCKPOSITION]</td>
+                    <td colspan="1">[PROGPART_PARTO.PANEL.PAN_EBL.EB_P]</td>
+                </tr>
+            </table>
+        </div>
+    </td>
+</tr>
+
+
+<tr>
+							<td  colspan="15">
+								Part Notes: <b>[PROGPART_PARTO.SWCPDESCRIPTION]</b>
+							</td>
+	 					</tr>
+<tr>
+							<td  colspan="15">
+								Assy. Notes: <b>[SWCPDESCRIPTION]</b>
+							</td>
+	 					</tr>
+
+
+				</table>
+
+				</div>
+			</td>
+
+
+						
+
+			<!--/BLOCCOL-->
+			<script>
+				if ((n%number_labels_by_row)==0) {
+					document.write('</tr>');
+					document.write('<tr><td class="labels_separator"></td></tr>');
+				}
+				if ((n%number_labels_by_page) == 0) {
+					document.write('<tr><td class="page_separator"></td></tr>');
+				}
+			</script>
+			<!--/BLOCPPART-->
+			
+			<!--/BLOCPROG-->
+		</table>
+
+								
+	</div>
+						
+
+
+</body>
+
+</html>

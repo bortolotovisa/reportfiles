@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<![endif]-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>PanelDetails</title>
+	<link rel="icon" type="image/png" href="[RESSOURCE_USER_PATH]/logo.png" />
+	<link href="[RESSOURCE_USER_PATH]/SWOODReport.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" media="print" href="[RESSOURCE_USER_PATH]/print.css" />
+	<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+</head>
+<script>
+	var LocalCost=0;
+</script>
+<body>
+
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+<table width="100%" cellpadding="0" cellspacing="0" align="center" class="title_page">
+	<tr>
+		<td width="220" height="50" align="left" valign="center">
+			<table border="0">
+				<tr>
+					<td><script>document.write(dict.PanelDetail);</script></td>
+				</tr>
+			</table>
+		</td>
+		<td align="center" valign="middle">[PROJNOM]</td>
+		<td align="center" valign="middle" width="40">
+			<img  src="[RESSOURCE_USER_PATH]/eficad.png" style="padding: 5px" height="35" border="0"/>
+		</td>
+	</tr>
+</table>
+<div class="menu">
+	<iframe src="menu.htm" width="100%" height="34px" frameborder="0"></iframe>
+</div>
+<div class="print">
+	<table width="100%" cellpadding="2" cellspacing="0" align="center">
+		<tr><td class="corp_page_debits" height="300" align="center" valign="center"><img  src="[IMGMULTIBODYPART]" alt="Panel" height="300" border="0"/></td></tr>
+	
+		<!--BLOCROW LOOPON=STOCK REPEAT=-1 -->
+				<script>
+			if (LocalCost==0){ 
+				document.write('<tr><td><table cellspacing="0.5" width="100%" id="cadre_tableau_debit">');
+				document.write('<tr class="cellule_menu">');
+				document.write('<td height="20" align="center" valign="middle" ><a style="text-decoration:none; color:#FFFFFF"><b>'+(dict.PanelComponents)+'</b></a></td>');
+				document.write('</tr>');
+			}
+			LocalCost=LocalCost+1;
+		</script>		
+		<tr>
+			<td  width="100%" class="td_corp_page" cellpadding="0">
+				<table id="cadre_tableau" width="100%" height="20" cellspacing="0" style='border-collapse: Collapse'>
+					<tr>
+						<td align="center" rowspan="3" class="td_corp_page" nowrap="nowrap">
+							<img src="[IMGSTOCK]" class="img-stock">
+						</td>
+						<td width="40%"></td>
+						<td width="20%"><b><center><script>document.write(dict.LENGTH);</script></center></b></td>
+						<td width="20%"><b><center><script>document.write(dict.WIDTH);</script></center></b></td>
+						<td width="20%"><b><center><script>document.write(dict.THICKNESS);</script></center></b></td>						
+					</tr>
+					<tr>
+						<td><center><script>document.write(dict.Dimensions);</script></center></td>
+						<td><center>[ST_L]</center></td>
+						<td><center>[ST_W]</center></td>
+						<td><center>[ST_T]</center></td>
+					</tr>
+					<tr>
+						<td><center><script>document.write(dict.Material);</script></center></td>
+						<td colspan="2"><center>[ST_MATO.MAT_NAME]</center></td>
+						<td><center>[ST_MATO.MAT_DESC]</center></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<!--/BLOCROW-->
+	</table>
+</div>
+<iframe src="[RESSOURCE_USER_PATH]/sign.htm" width="100%" height="125px" frameborder="0"></iframe>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<link href="[RESSOURCE_USER_PATH]/SWOODReport-menu.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="[RESSOURCE_USER_PATH]/Languages.js"></script>
+<script>InitializeDict[REPORTLANGUAGE]();</script>
+
+	<table width="100%" cellpadding="0" cellspacing="0" align="center" class="td_sous_menu">
+		<tr>
+			<td width="50"></td>
+			<!--BLOC CONDITION=(REPORT_SD)OR(REPORT_SC)  -->
+			<td width="100">
+				<a href="[WEB_REPORT_DETAILS]" target="_top">
+					<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Home);</script></strong></p>
+				</a>
+			</td>
+			<!--/BLOC-->
+			<!--BLOC CONDITION=((REPORT_SD)OR(REPORT_SC))AND(FALSE)  -->
+			<td width="100">	
+				<a href="[WEB_REPORT_VIEWER]" target="_top">
+					<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Views);</script></strong></p>
+				</a>
+			</td>
+			<!--/BLOC-->
+
+			<!--BLOC CONDITION=(REPORT_SD)  -->
+			<script>
+				var PpanelreportedbyProduct=0;
+				var PpanelreportedbyProductCount=0;
+				var PpanelCount=0;
+				var PpanelreportedbyProductName;
+				var PpanelreportedName;
+			</script>
+			<!--BLOCPRODUCT REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=TO_PRODUCT_NAME LOOPONCONDITION="(TOTYPES='TO_PRODUCT')" -->
+				<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=(TOTYPES='TO_REPORT_PART') -->
+				<script>
+					PpanelreportedbyProduct=1;
+					PpanelreportedbyProductCount=PpanelreportedbyProductCount+1;
+					PpanelreportedbyProductName='[NOM]';
+				</script>
+				<!--/BLOCPANELREPORTED-->
+			<!--/BLOCPRODUCT-->
+			<!--BLOCPRODUCTPART REPEAT=-1 LOOPON=TYPEDOBJECT ORDERBY=TO_PRODUCT_NAME LOOPONCONDITION="(TOTYPES='TO_PRODUCT;TO_REPORT_PART')" -->
+				<script>
+					PpanelreportedbyProduct=1;
+					PpanelreportedbyProductCount=PpanelreportedbyProductCount+1;
+					PpanelreportedbyProductName='[NOM]';
+				</script>
+			<!--/BLOCPRODUCTPART-->
+			<!--BLOCPANELREPORTED REPEAT=-1 LOOPON=TYPEDOBJECT LOOPON_FORCEGETCHILDOBJECTS=1 ORDERBY=NUM_PANEL_EXT|PANEL.PAN_CORESTOCK.ST_MATO.MAT_NAME LOOPONCONDITION=((TOTYPES='TO_REPORT_PART')OR(TOTYPES='TO_PRODUCT;TO_REPORT_PART')) -->
+			<script>
+				PpanelCount=PpanelCount+1;
+				PpanelreportedName='[NOM]';
+			</script>
+			<!--/BLOCPANELREPORTED-->
+			<!--/BLOC-->
+
+			<!--BLOC CONDITION=(REPORT_SD)  -->
+			<td width="100">
+				<script>
+					if ((PpanelreportedbyProduct==1)&&(PpanelCount<=PpanelreportedbyProductCount)) {
+						document.write('<a href="[WEB_REPORT_PANELS_BY_PRODUCT]" title="" target="_top">');
+							document.write('<p class="td_sous_menu" onmouseover="this.style.color=\'#EDBC1A\'" onmouseout="this.style.color=\'#333333\'"><strong>'+dict.PanelsByProduct+'</strong></p>');
+						document.write('</a>');
+					}
+					else if ((PpanelreportedbyProduct==1)&&(!(PpanelCount==PpanelreportedbyProductCount))){
+						document.write('<a href="[WEB_REPORT_PANELS]" title="Some parts where not included in a product, the panels will be displayed without product!" target="_top">');
+							document.write('<p class="td_sous_menu" onmouseover="this.style.color=\'#EDBC1A\'" onmouseout="this.style.color=\'#333333\'"><strong>'+dict.Panels+'</strong></p>');
+						document.write('</a>');
+					}
+					else {
+						document.write('<a href="[WEB_REPORT_PANELS]" title="" target="_top">');
+						document.write('<p class="td_sous_menu" onmouseover="this.style.color=\'#EDBC1A\'" onmouseout="this.style.color=\'#333333\'"><strong>'+dict.Panels+'</strong></p>');
+						document.write('</a>');
+					}
+				</script>
+			</td>
+			<!--/BLOC-->
+
+			<!--BLOC CONDITION=(REPORT_SD)  -->
+			<td width="100">
+				<a href="[WEB_REPORT_HARDWARES]" target="_top">
+					<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Hardware);</script></strong></p>
+				</a> 
+			</td>
+			<!--/BLOC-->
+			<!--BLOC CONDITION=(REPORT_SC)  -->
+			<td width="100">
+				<a href="[WEB_REPORT_PROGRAMS]" target="_top">
+					<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Programs);</script></strong></p>
+				</a> 
+			</td>
+			<!--/BLOC-->
+			<!--BLOC CONDITION=(REPORT_SD)  -->
+			<td width="100">
+				<a href="[WEB_REPORT_MATERIALS]" target="_top">
+				<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Summary);</script></strong></p>
+				</a>
+			</td>
+			<!--/BLOC-->
+			<!--BLOC CONDITION=(REPORT_SD)OR(REPORT_SC)  -->
+			<td width="100">
+				<a href="[WEB_REPORT_MESSAGES]" target="_top">
+				<p class="td_sous_menu" onmouseover="this.style.color='#EDBC1A'" onmouseout="this.style.color='#333333'"><strong><script>document.write(dict.Messages);</script></strong></p>
+				</a>
+			</td>
+			<!--/BLOC-->
+		</tr>
+	</table>
